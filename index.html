@@ -47,6 +47,119 @@
       padding-bottom: 110px;
     }
 
+    /* ================= شاشة تسجيل الدخول (Username) ================= */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+    }
+
+    .login-card {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      background: var(--accent-soft);
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .login-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .login-card p {
+      margin: 0 0 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .login-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .login-input:focus {
+      border-color: var(--accent);
+      background: #f8fafc;
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .saved-users-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      text-align: right;
+    }
+
+    .saved-users-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .user-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .user-chip {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald-border);
+      color: var(--emerald);
+      padding: 6px 14px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* ================= الهيدر ================= */
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
@@ -80,7 +193,7 @@
       font-size: 1.6rem;
     }
 
-    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
     .brand p { margin: 2px 0 0; font-size: 0.78rem; color: #cbd5e1; }
 
     .header-actions {
@@ -88,6 +201,17 @@
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
+    }
+
+    .user-badge {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      padding: 6px 13px;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .stat-badge {
@@ -576,14 +700,20 @@
 
     /* ================= قالب توليد PDF الرسمي ================= */
     #pdfRenderWrapper {
-      position: fixed;
-      left: -9999px;
-      top: 0;
+      display: none;
       width: 794px;
-      background: white;
-      color: #000;
+      background: #ffffff;
+      color: #000000;
       padding: 24px 28px;
       direction: rtl;
+    }
+
+    #pdfRenderWrapper.rendering {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
     }
 
     .official-header {
@@ -634,7 +764,24 @@
 </head>
 <body>
 
-<div id="appScreen">
+<!-- ==================== شاشة تسجيل الدخول باسم المستخدم ==================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">👤</div>
+    <h2>دخول منظومة خط السير</h2>
+    <p>أدخل اسم المستخدم الخاص بك لفتح نسختك المستقلة وحفظ خططك</p>
+    <input type="text" id="usernameInput" class="login-input" placeholder="اكتب اسم المستخدم (مثال: ahmed)" autocomplete="off">
+    <button class="btn-login-submit" onclick="loginWithUsername()">🚀 دخول إلى حسابي</button>
+
+    <div class="saved-users-box" id="savedUsersBox" style="display:none;">
+      <div class="saved-users-title">الحسابات المسجلة على هذا الجهاز (اضغط للدخول السريع):</div>
+      <div class="user-chip-list" id="savedUsersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== واجهة التطبيق الرئيسية ==================== -->
+<div id="appScreen" style="display:none;">
   <header>
     <div class="header-inner">
       <div class="top-bar">
@@ -642,24 +789,25 @@
           <div class="brand-icon">📅</div>
           <div>
             <h1>منظومة خط سير التوجيه الفني</h1>
-            <p>تطبيق ذكي (PWA) • بحث فوري • تصدير PDF و Excel • يعمل أوفلاين</p>
+            <p>نسخة مستقلة لكل موجه • بحث فوري • تصدير PDF و Excel</p>
           </div>
         </div>
         <div class="header-actions">
+          <button class="user-badge" id="activeUserBadge" onclick="logoutUser()" title="اضغط لتبديل المستخدم">👤 مستخدم ▾</button>
           <span class="stat-badge" id="schoolsStat">المدارس: 0 / 23</span>
-          <button class="btn-header btn-install" id="installPwaBtn">📲 تثبيت التطبيق</button>
-          <button class="btn-header btn-auto" onclick="autoFillRemainingDays()">✨ توزيع تلقائي ذكي</button>
-          <button class="btn-header btn-manage" onclick="openManageModal()">⚙️ الإدارة والنسخ الاحتياطي</button>
+          <button class="btn-header btn-install" id="installPwaBtn">📲 تثبيت</button>
+          <button class="btn-header btn-auto" onclick="autoFillRemainingDays()">✨ توزيع ذكي</button>
+          <button class="btn-header btn-manage" onclick="openManageModal()">⚙️ الإدارة</button>
         </div>
       </div>
 
       <div class="controls-grid">
         <div class="input-box">
-          <label for="monthPicker">📆 الشهر والسنة (اضغط على التقويم):</label>
+          <label for="monthPicker">📆 الشهر والسنة:</label>
           <input type="month" id="monthPicker">
         </div>
         <div class="input-box">
-          <label for="supervisorInput">👤 اسم الموجه:</label>
+          <label for="supervisorInput">👤 اسم الموجه (للطباعة):</label>
           <input type="text" id="supervisorInput" placeholder="اكتب اسم الموجه...">
         </div>
         <div class="input-box">
@@ -672,12 +820,12 @@
 
   <div class="container">
     <div class="inapp-warning" id="inAppWarning">
-      ⚠️ تنبيه: أنت تفتح الملف من متصفح داخلي (مثل واتساب). لضمان حفظ بياناتك وتثبيت التطبيق، اضغط على النقاط الثلاث بالأعلى واختر "الفتح في Chrome / المتصفح".
+      ⚠️ تنبيه: أنت تفتح الرابط من متصفح داخلي (مثل واتساب). لضمان حفظ بيانات حسابك وتثبيت التطبيق، افتحه في Chrome / Safari.
     </div>
 
     <div class="tracker-card">
       <div class="tracker-top" onclick="toggleTracker()">
-        <span>🧠 ذاكرة التدوير (سجل زيارات المدارس هذا الشهر والأسابيع السابقة)</span>
+        <span>🧠 ذاكرة التدوير الخاصة بحسابك (سجل زيارات المدارس)</span>
         <span id="trackerArrow">▼ عرض السجل</span>
       </div>
       <div class="tracker-grid" id="trackerGrid" style="display:none;"></div>
@@ -696,24 +844,24 @@
       </table>
     </div>
   </div>
-</div>
 
-<!-- زر التراجع الجانبي في الزاوية اليسرى -->
-<div class="undo-toast" id="undoToast">
-  <span>تم المسح</span>
-  <button onclick="performUndo()">↩ تراجع</button>
-</div>
-
-<!-- الشريط السفلي مع خانة اختيار صيغة الحفظ (PDF أو Excel) -->
-<div class="bottom-dock">
-  <div class="export-group">
-    <select id="exportFormatSelect" class="format-select" aria-label="صيغة الحفظ">
-      <option value="pdf">📄 صيغة PDF</option>
-      <option value="excel">📊 صيغة Excel</option>
-    </select>
-    <button class="btn-export-run" id="exportRunBtn" onclick="handleExport()">✅ حفظ ومشاركة الملف</button>
+  <!-- زر التراجع الجانبي -->
+  <div class="undo-toast" id="undoToast">
+    <span>تم المسح</span>
+    <button onclick="performUndo()">↩ تراجع</button>
   </div>
-  <button class="btn-wa" onclick="shareWhatsApp()">📤 نص واتساب</button>
+
+  <!-- الشريط السفلي -->
+  <div class="bottom-dock">
+    <div class="export-group">
+      <select id="exportFormatSelect" class="format-select" aria-label="صيغة الحفظ">
+        <option value="pdf">📄 صيغة PDF</option>
+        <option value="excel">📊 صيغة Excel</option>
+      </select>
+      <button class="btn-export-run" id="exportRunBtn" onclick="handleExport()">✅ حفظ ومشاركة الملف</button>
+    </div>
+    <button class="btn-wa" onclick="shareWhatsApp()">📤 نص واتساب</button>
+  </div>
 </div>
 
 <!-- ==================== قالب PDF الرسمي (A4) ==================== -->
@@ -791,7 +939,7 @@
 <div class="modal" id="manageModal">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 style="margin:0; font-size:1.05rem;">⚙️ الإدارة والنسخ الاحتياطي</h3>
+      <h3 style="margin:0; font-size:1.05rem;">⚙️ إدارة حساب: <span id="manageUserTitle" style="color:var(--accent);"></span></h3>
       <button onclick="closeManageModal()" style="border:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:8px; font-weight:800; cursor:pointer;">إغلاق ✖</button>
     </div>
     <div class="modal-body">
@@ -801,14 +949,14 @@
         </button>
       </div>
 
-      <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; color:var(--primary-mid);">🏫 إضافة مدرسة جديدة:</div>
+      <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; color:var(--primary-mid);">🏫 مدارس حسابك الخاصة:</div>
       <div class="add-row">
         <input type="text" id="newSchoolInput" class="ui-input" placeholder="اكتب اسم المدرسة الجديدة...">
         <button class="btn-add" onclick="addNewSchool()">+ إضافة</button>
       </div>
       <div class="manage-list" id="schoolsManageList"></div>
 
-      <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; color:var(--purple);">📌 إضافة نوع مهمة جديد:</div>
+      <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; color:var(--purple);">📌 أنواع المهام الخاصة بك:</div>
       <div class="add-row">
         <input type="text" id="newTaskInput" class="ui-input" placeholder="مثال: لجان امتحانات، تدريب...">
         <button class="btn-add" style="background:var(--purple);" onclick="addNewTaskType()">+ إضافة</button>
@@ -816,17 +964,17 @@
       <div class="manage-list" id="tasksManageList" style="max-height:110px;"></div>
 
       <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:10px;">
-        <div style="font-weight:800; font-size:0.88rem; color:var(--primary); margin-bottom:6px;">🔐 أمان البيانات ونقلها لجهاز آخر:</div>
+        <div style="font-weight:800; font-size:0.88rem; color:var(--primary); margin-bottom:6px;">🔐 نقل نسخة حسابك لجهاز آخر:</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-          <button onclick="copySyncCode()" style="background:var(--accent); color:white; border:none; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">📋 نسخ كود المزامنة</button>
-          <button onclick="exportAllData()" style="background:#0f172a; color:white; border:none; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">💾 تحميل JSON</button>
+          <button onclick="copySyncCode()" style="background:var(--accent); color:white; border:none; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">📋 نسخ كود الحساب</button>
+          <button onclick="exportAllData()" style="background:#0f172a; color:white; border:none; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">💾 تحميل ملف الحساب</button>
           <label style="background:#e2e8f0; color:#0f172a; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">
-            📂 استيراد JSON
+            📂 استيراد ملف
             <input type="file" accept=".json" onchange="importAllData(event)" style="display:none;">
           </label>
         </div>
         <div class="add-row" style="margin-bottom:0;">
-          <input type="text" id="syncCodeInput" class="ui-input" style="height:36px; font-size:0.8rem;" placeholder="لصق كود المزامنة هنا لاسترجاع البيانات...">
+          <input type="text" id="syncCodeInput" class="ui-input" style="height:36px; font-size:0.8rem;" placeholder="لصق كود الحساب هنا لاسترجاع بياناتك...">
           <button class="btn-add" style="background:var(--emerald); font-size:0.8rem;" onclick="restoreFromSyncCode()">استرجاع</button>
         </div>
       </div>
@@ -855,7 +1003,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'tawgeeh-v2';
+        const CACHE = 'tawgeeh-multi-v1';
         self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
         self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
       `;
@@ -881,7 +1029,83 @@
     document.getElementById('inAppWarning').style.display = 'block';
   }
 
-  // ================= البيانات الأساسية =================
+  // ================= نظام إدارة الحسابات (Multi-User) =================
+  let CURRENT_USER = null;
+
+  function normalizeUsername(name) {
+    return name.trim().toLowerCase().replace(/\s+/g, '_');
+  }
+
+  function uKey(key) {
+    return `u_${CURRENT_USER}_${key}`;
+  }
+
+  function getRegisteredUsers() {
+    const raw = localStorage.getItem('tawgeeh_users_registry');
+    return raw ? JSON.parse(raw) : [];
+  }
+
+  function registerUserInList(displayName, normalizedId) {
+    const users = getRegisteredUsers();
+    if (!users.some(u => u.id === normalizedId)) {
+      users.push({ id: normalizedId, name: displayName.trim() });
+      localStorage.setItem('tawgeeh_users_registry', JSON.stringify(users));
+    }
+  }
+
+  function renderLoginScreen() {
+    const users = getRegisteredUsers();
+    const box = document.getElementById('savedUsersBox');
+    const list = document.getElementById('savedUsersList');
+
+    if (users.length > 0) {
+      box.style.display = 'block';
+      list.innerHTML = users.map(u => `
+        <button type="button" class="user-chip" onclick="activateUserSession('${u.id}', '${u.name}')">
+          👤 ${u.name}
+        </button>
+      `).join('');
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function loginWithUsername() {
+    const rawName = document.getElementById('usernameInput').value.trim();
+    if (!rawName) return alert('يرجى إدخال اسم المستخدم أولاً');
+    const normId = normalizeUsername(rawName);
+    registerUserInList(rawName, normId);
+    activateUserSession(normId, rawName);
+  }
+
+  document.getElementById('usernameInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') loginWithUsername();
+  });
+
+  function activateUserSession(normId, displayName) {
+    CURRENT_USER = normId;
+    localStorage.setItem('tawgeeh_last_active_user', JSON.stringify({ id: normId, name: displayName }));
+
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    document.getElementById('activeUserBadge').textContent = `👤 ${displayName} (تبديل) ▾`;
+    document.getElementById('manageUserTitle').textContent = displayName;
+
+    supervisorInput.value = localStorage.getItem(uKey('sup')) || displayName;
+    subjectInput.value = localStorage.getItem(uKey('sub')) || '';
+    render();
+  }
+
+  function logoutUser() {
+    CURRENT_USER = null;
+    localStorage.removeItem('tawgeeh_last_active_user');
+    document.getElementById('appScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('usernameInput').value = '';
+    renderLoginScreen();
+  }
+
+  // ================= البيانات الأساسية لكل مستخدم =================
   const DEFAULT_SCHOOLS = [
     "احمد فتحي عدوي الابتدائية",
     "الشهيد محمد الشحات نصر غازى",
@@ -920,25 +1144,23 @@
   const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
   function getSchoolsList() {
-    const saved = localStorage.getItem('custom_schools_list');
+    const saved = localStorage.getItem(uKey('schools_list'));
     return saved ? JSON.parse(saved) : [...DEFAULT_SCHOOLS];
   }
-  function saveSchoolsList(list) { localStorage.setItem('custom_schools_list', JSON.stringify(list)); }
+  function saveSchoolsList(list) { localStorage.setItem(uKey('schools_list'), JSON.stringify(list)); }
 
   function getTaskTypes() {
-    const saved = localStorage.getItem('custom_task_types');
+    const saved = localStorage.getItem(uKey('task_types'));
     return saved ? JSON.parse(saved) : [...DEFAULT_TASK_TYPES];
   }
-  function saveTaskTypes(list) { localStorage.setItem('custom_task_types', JSON.stringify(list)); }
+  function saveTaskTypes(list) { localStorage.setItem(uKey('task_types'), JSON.stringify(list)); }
 
   const monthPicker = document.getElementById('monthPicker');
   const supervisorInput = document.getElementById('supervisorInput');
   const subjectInput = document.getElementById('subjectInput');
 
-  supervisorInput.value = localStorage.getItem('tawgeeh_sup') || '';
-  subjectInput.value = localStorage.getItem('tawgeeh_sub') || '';
-  supervisorInput.addEventListener('input', () => localStorage.setItem('tawgeeh_sup', supervisorInput.value));
-  subjectInput.addEventListener('input', () => localStorage.setItem('tawgeeh_sub', subjectInput.value));
+  supervisorInput.addEventListener('input', () => { if (CURRENT_USER) localStorage.setItem(uKey('sup'), supervisorInput.value); });
+  subjectInput.addEventListener('input', () => { if (CURRENT_USER) localStorage.setItem(uKey('sub'), subjectInput.value); });
 
   const now = new Date();
   monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -963,20 +1185,21 @@
   }
 
   function loadMonthPlan(ym) {
-    const raw = localStorage.getItem(`pro_plan_${ym}`);
+    const raw = localStorage.getItem(uKey(`plan_${ym}`));
     return raw ? JSON.parse(raw) : {};
   }
 
   function saveMonthPlan(ym, data) {
-    localStorage.setItem(`pro_plan_${ym}`, JSON.stringify(data));
+    localStorage.setItem(uKey(`plan_${ym}`), JSON.stringify(data));
   }
 
   function getPreviousVisitsHistory(currentYm) {
     const history = {};
+    const prefix = uKey('plan_');
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith('pro_plan_')) {
-        const ym = key.replace('pro_plan_', '');
+      if (key && key.startsWith(prefix)) {
+        const ym = key.replace(prefix, '');
         if (ym < currentYm) {
           const plan = JSON.parse(localStorage.getItem(key) || '{}');
           Object.entries(plan).forEach(([iso, entry]) => {
@@ -1059,7 +1282,6 @@
     }
   }
 
-  // تبديل يومين في نفس الشهر
   function openSwapModal(sourceIso) {
     const ym = monthPicker.value;
     const workDays = getWorkDays(ym);
@@ -1218,7 +1440,7 @@
 
     saveMonthPlan(ym, data);
     render();
-    alert(`✨ تم توزيع ${filledCount} مدرسة تلقائياً حسب الأقدم زيارة!`);
+    alert(`✨ تم توزيع ${filledCount} مدرسة تلقائياً لحسابك حسب الأقدم زيارة!`);
   }
 
   function toggleTracker() {
@@ -1231,6 +1453,7 @@
 
   // ================= عرض الجدول =================
   function render() {
+    if (!CURRENT_USER) return;
     const ym = monthPicker.value;
     const workDays = getWorkDays(ym);
     const data = loadMonthPlan(ym);
@@ -1344,7 +1567,7 @@
     });
   }
 
-  // ================= بناء صفوف البيانات الموحدة للتصدير =================
+  // ================= بناء صفوف التصدير =================
   function getStructuredReportRows() {
     const ym = monthPicker.value;
     const workDays = getWorkDays(ym);
@@ -1389,7 +1612,6 @@
     return { rows, activeDays };
   }
 
-  // ================= معالج التصدير الموحد (PDF أو Excel) =================
   async function handleExport() {
     const ym = monthPicker.value;
     const [year, month] = ym.split('-').map(Number);
@@ -1432,11 +1654,10 @@
     }
   }
 
-  // ================= توليد ومشاركة Excel (.xlsx) =================
   async function generateAndShareExcel(ym, year, month) {
     const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
     const { rows, activeDays } = getStructuredReportRows();
-    const fileName = `خط_سير_التوجيه_${ym}.xlsx`;
+    const fileName = `خط_سير_${CURRENT_USER}_${ym}.xlsx`;
 
     const wsData = [
       ['مديرية التربية والتعليم - إدارة كفر الشيخ التعليمية'],
@@ -1468,7 +1689,6 @@
     XLSX.writeFile(wb, fileName);
   }
 
-  // ================= توليد ومشاركة PDF =================
   async function generateAndSharePDF(ym, year, month) {
     const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
     const { rows, activeDays } = getStructuredReportRows();
@@ -1497,7 +1717,10 @@
     btn.disabled = true;
 
     const element = document.getElementById('pdfRenderWrapper');
-    const fileName = `خط_سير_التوجيه_${ym}.pdf`;
+    const fileName = `خط_سير_${CURRENT_USER}_${ym}.pdf`;
+
+    element.classList.add('rendering');
+    await new Promise(resolve => setTimeout(resolve, 150));
 
     try {
       if (typeof html2pdf !== 'undefined') {
@@ -1505,11 +1728,13 @@
           margin: [8, 8, 8, 8],
           filename: fileName,
           image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, logging: false },
+          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
 
         const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
+        element.classList.remove('rendering');
+
         const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
         if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
@@ -1522,17 +1747,19 @@
           a.click();
         }
       } else {
+        element.classList.remove('rendering');
         window.print();
       }
     } catch (err) {
+      element.classList.remove('rendering');
       window.print();
     } finally {
+      element.classList.remove('rendering');
       btn.textContent = originalText;
       btn.disabled = false;
     }
   }
 
-  // ================= مشاركة نص واتساب =================
   async function shareWhatsApp() {
     const ym = monthPicker.value;
     const [year, month] = ym.split('-').map(Number);
@@ -1557,7 +1784,7 @@
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   }
 
-  // ================= الإدارة ونسخ الشهر السابق =================
+  // ================= الإدارة والنسخ الاحتياطي الخاص بالمستخدم =================
   function clonePreviousMonthStructure() {
     const [y, m] = monthPicker.value.split('-').map(Number);
     const prevDate = new Date(y, m - 2, 1);
@@ -1565,7 +1792,7 @@
     const prevData = loadMonthPlan(prevYm);
     const prevKeys = Object.keys(prevData).sort();
 
-    if (prevKeys.length === 0) return alert('لا توجد بيانات مسجلة في الشهر السابق لنسخها.');
+    if (prevKeys.length === 0) return alert('لا توجد بيانات مسجلة في الشهر السابق لحسابك.');
 
     const currentWorkDays = getWorkDays(monthPicker.value);
     const currentData = loadMonthPlan(monthPicker.value);
@@ -1581,7 +1808,7 @@
 
     saveMonthPlan(monthPicker.value, currentData);
     closeManageModal();
-    alert(`✅ تم نسخ (${copied}) مهمة إدارية من شهر ${prevYm} بنجاح.`);
+    alert(`✅ تم نسخ (${copied}) مهمة إدارية من شهر ${prevYm} لحسابك بنجاح.`);
   }
 
   function openManageModal() {
@@ -1617,7 +1844,7 @@
     const name = inp.value.trim();
     if (!name) return;
     const list = getSchoolsList();
-    if (list.includes(name)) return alert('هذه المدرسة موجودة بالفعل');
+    if (list.includes(name)) return alert('هذه المدرسة موجودة بالفعل في حسابك');
     list.push(name);
     saveSchoolsList(list);
     inp.value = '';
@@ -1625,7 +1852,7 @@
   }
 
   function deleteSchool(idx) {
-    if (!confirm('هل تريد حذف هذه المدرسة من القائمة؟')) return;
+    if (!confirm('هل تريد حذف هذه المدرسة من حسابك؟')) return;
     const list = getSchoolsList();
     list.splice(idx, 1);
     saveSchoolsList(list);
@@ -1650,45 +1877,49 @@
     renderManageLists();
   }
 
-  function getAllDump() {
+  function getUserDump() {
+    const prefix = `u_${CURRENT_USER}_`;
     const dump = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      dump[k] = localStorage.getItem(k);
+      if (k && k.startsWith(prefix)) {
+        dump[k.replace(prefix, '')] = localStorage.getItem(k);
+      }
     }
-    return dump;
+    return { userId: CURRENT_USER, userName: supervisorInput.value || CURRENT_USER, data: dump };
   }
 
   function copySyncCode() {
-    const jsonStr = JSON.stringify(getAllDump());
+    const jsonStr = JSON.stringify(getUserDump());
     const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
     navigator.clipboard.writeText(encoded).then(() => {
-      alert('✅ تم نسخ كود المزامنة! يمكنك لصقه في أي متصفح أو موبايل آخر لاسترجاع كافة بياناتك.');
+      alert('✅ تم نسخ كود حسابك الخاص! الصقه في أي جهاز آخر لاسترجاع بياناتك.');
     }).catch(() => {
-      prompt('انسخ هذا الكود يدوياً:', encoded);
+      prompt('انسخ كود حسابك يدوياً:', encoded);
     });
   }
 
   function restoreFromSyncCode() {
     const code = document.getElementById('syncCodeInput').value.trim();
-    if (!code) return alert('يرجى لصق كود المزامنة أولاً');
+    if (!code) return alert('يرجى لصق كود الحساب أولاً');
     try {
       const jsonStr = decodeURIComponent(escape(atob(code)));
-      const dump = JSON.parse(jsonStr);
-      Object.entries(dump).forEach(([k, v]) => localStorage.setItem(k, v));
+      const payload = JSON.parse(jsonStr);
+      if (!payload.data) throw new Error('Invalid');
+      Object.entries(payload.data).forEach(([k, v]) => localStorage.setItem(uKey(k), v));
       document.getElementById('syncCodeInput').value = '';
-      alert('✅ تم استرجاع كافة الخطط والمدارس بنجاح!');
+      alert('✅ تم استرجاع كافة بيانات حسابك بنجاح!');
       closeManageModal();
     } catch (e) {
-      alert('❌ كود المزامنة غير صحيح');
+      alert('❌ كود الحساب غير صحيح');
     }
   }
 
   function exportAllData() {
-    const blob = new Blob([JSON.stringify(getAllDump(), null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(getUserDump(), null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `نسخة_احتياطية_التوجيه_${monthPicker.value}.json`;
+    a.download = `نسخة_حساب_${CURRENT_USER}_${monthPicker.value}.json`;
     a.click();
   }
 
@@ -1698,9 +1929,10 @@
     const reader = new FileReader();
     reader.onload = ev => {
       try {
-        const dump = JSON.parse(ev.target.result);
-        Object.entries(dump).forEach(([k, v]) => localStorage.setItem(k, v));
-        alert('✅ تم استرجاع البيانات بنجاح!');
+        const payload = JSON.parse(ev.target.result);
+        const dump = payload.data || payload;
+        Object.entries(dump).forEach(([k, v]) => localStorage.setItem(uKey(k), v));
+        alert('✅ تم استرجاع بيانات حسابك بنجاح!');
         closeManageModal();
       } catch (err) {
         alert('❌ ملف غير صالح');
@@ -1710,7 +1942,21 @@
   }
 
   monthPicker.addEventListener('change', render);
-  render();
+
+  // التشغيل الأولي: استعادة آخر مستخدم نشط أو عرض شاشة الدخول
+  (function initApp() {
+    const lastUserRaw = localStorage.getItem('tawgeeh_last_active_user');
+    if (lastUserRaw) {
+      try {
+        const u = JSON.parse(lastUserRaw);
+        if (u && u.id) {
+          activateUserSession(u.id, u.name || u.id);
+          return;
+        }
+      } catch (e) {}
+    }
+    renderLoginScreen();
+  })();
 </script>
 
 </body>
