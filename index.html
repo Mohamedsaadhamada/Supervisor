@@ -706,14 +706,12 @@
       color: #000000;
       padding: 24px 28px;
       direction: rtl;
+      margin: 0 auto;
     }
 
     #pdfRenderWrapper.rendering {
       display: block;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 9999;
+      position: static;
     }
 
     .official-header {
@@ -1003,7 +1001,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'tawgeeh-multi-v1';
+        const CACHE = 'tawgeeh-multi-v2';
         self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
         self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
       `;
@@ -1680,7 +1678,8 @@
     const blob = new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const file = new File([blob], fileName, { type: blob.type });
 
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: `خط سير ${monthTitle}` });
         return;
@@ -1716,11 +1715,17 @@
     btn.textContent = '⏳ جاري التجهيز...';
     btn.disabled = true;
 
+    const appScreen = document.getElementById('appScreen');
     const element = document.getElementById('pdfRenderWrapper');
     const fileName = `خط_سير_${CURRENT_USER}_${ym}.pdf`;
+    const savedScrollY = window.scrollY;
 
+    // إخفاء التطبيق مؤقتاً وإظهار القالب في أعلى الصفحة لضمان عدم وجود إزاحة بيضاء على الويندوز والأندرويد
+    appScreen.style.display = 'none';
     element.classList.add('rendering');
-    await new Promise(resolve => setTimeout(resolve, 150));
+    window.scrollTo(0, 0);
+
+    await new Promise(resolve => setTimeout(resolve, 450));
 
     try {
       if (typeof html2pdf !== 'undefined') {
@@ -1728,33 +1733,50 @@
           margin: [8, 8, 8, 8],
           filename: fileName,
           image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 794 },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
 
         const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
-        element.classList.remove('rendering');
-
         const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
-        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-          await navigator.share({ files: [pdfFile], title: `خط سير التوجيه - ${monthTitle}` });
+        // استعادة الواجهة قبل فتح نافذة المشاركة أو التحميل
+        element.classList.remove('rendering');
+        appScreen.style.display = 'block';
+        window.scrollTo(0, savedScrollY);
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          try {
+            await navigator.share({ files: [pdfFile], title: `خط سير التوجيه - ${monthTitle}` });
+          } catch (shareErr) {
+            // في حال إلغاء نافذة المشاركة يتم تحميل الملف مباشرة كبديل
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }
         } else {
+          // على الويندوز وأجهزة سطح المكتب يتم التحميل المباشر فوراً
           const url = URL.createObjectURL(pdfBlob);
           const a = document.createElement('a');
           a.href = url;
           a.download = fileName;
           a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
       } else {
-        element.classList.remove('rendering');
         window.print();
       }
     } catch (err) {
-      element.classList.remove('rendering');
-      window.print();
+      console.error(err);
+      alert('حدث خطأ أثناء إنشاء ملف الـ PDF، يرجى المحاولة مرة أخرى.');
     } finally {
       element.classList.remove('rendering');
+      appScreen.style.display = 'block';
+      window.scrollTo(0, savedScrollY);
       btn.textContent = originalText;
       btn.disabled = false;
     }
