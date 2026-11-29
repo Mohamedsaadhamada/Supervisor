@@ -9,7 +9,6 @@
   <title>منظومة خط سير التوجيه الفني</title>
   <link id="pwaManifest" rel="manifest">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     :root {
@@ -80,19 +79,8 @@
       font-size: 2rem;
     }
 
-    .login-card h2 {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .login-card p {
-      margin: 0 0 20px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .login-card h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .login-card p { margin: 0 0 20px; font-size: 0.86rem; color: var(--muted); font-weight: 600; }
 
     .login-input {
       width: 100%;
@@ -108,10 +96,7 @@
       outline: none;
     }
 
-    .login-input:focus {
-      border-color: var(--accent);
-      background: #f8fafc;
-    }
+    .login-input:focus { border-color: var(--accent); background: #f8fafc; }
 
     .btn-login-submit {
       width: 100%;
@@ -133,18 +118,8 @@
       text-align: right;
     }
 
-    .saved-users-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .user-chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .saved-users-title { font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+    .user-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .user-chip {
       background: var(--emerald-soft);
@@ -196,12 +171,7 @@
     .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
     .brand p { margin: 2px 0 0; font-size: 0.78rem; color: #cbd5e1; }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .user-badge {
       background: rgba(56, 189, 248, 0.2);
@@ -249,13 +219,7 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .input-box label {
-      display: block;
-      font-size: 0.78rem;
-      color: #e2e8f0;
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
+    .input-box label { display: block; font-size: 0.78rem; color: #e2e8f0; margin-bottom: 5px; font-weight: 700; }
 
     .input-box input {
       width: 100%;
@@ -270,7 +234,6 @@
     }
 
     input[type="month"] { font-size: 1.05rem; cursor: pointer; }
-
     input[type="month"]::-webkit-calendar-picker-indicator {
       width: 30px;
       height: 30px;
@@ -295,7 +258,7 @@
 
     .container { max-width: 1020px; margin: -14px auto 0; padding: 0 14px; }
 
-    /* ================= متتبع التدوير ================= */
+    /* ================= متتبع التدوير والتدرج اللوني ================= */
     .tracker-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -317,7 +280,7 @@
 
     .tracker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
@@ -325,24 +288,33 @@
     }
 
     .school-pill {
-      padding: 7px 10px;
-      border-radius: 9px;
+      padding: 8px 11px;
+      border-radius: 10px;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
-    .school-pill.this-month {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
+    .school-pill.this-month { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); font-weight: 700; }
+    .school-pill.heat-recent { background: #fff1f2; border-color: #fda4af; }
+    .school-pill.heat-medium { background: #fffbeb; border-color: #fcd34d; }
+    .school-pill.heat-priority { background: #f0fdf4; border-color: #86efac; }
+
+    .school-sub-date {
+      font-size: 0.75rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .school-pill .history-note { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .heat-recent .school-sub-date { color: #be123c; }
+    .heat-medium .school-sub-date { color: #b45309; }
+    .heat-priority .school-sub-date { color: #047857; }
+    .history-note { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
 
     /* ================= الجدول التفاعلي ================= */
     .table-wrapper {
@@ -365,23 +337,17 @@
       border-bottom: 2px solid var(--border);
     }
 
-    table.interactive-table tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
-    }
-
+    table.interactive-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
     table.interactive-table tbody tr.row-school { background: var(--emerald-soft); }
     table.interactive-table tbody tr.row-admin { background: var(--amber-soft); }
     table.interactive-table tbody tr.row-custom { background: var(--purple-soft); }
     table.interactive-table tbody tr.row-holiday { background: #f1f5f9; opacity: 0.82; }
 
     table.interactive-table td { padding: 11px 14px; vertical-align: middle; }
-
     .col-date { width: 170px; white-space: nowrap; }
     .col-type { width: 190px; }
 
     .date-text { font-weight: 800; font-size: 0.95rem; color: var(--primary); display: block; }
-
     .day-badge {
       display: inline-block;
       margin-top: 2px;
@@ -481,7 +447,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= زر التراجع الجانبي المدمج ================= */
+    /* ================= زر التراجع الجانبي ================= */
     .undo-toast {
       position: fixed;
       bottom: 86px;
@@ -504,7 +470,6 @@
     }
 
     .undo-toast.show { transform: translateX(0); }
-
     .undo-toast button {
       background: #f59e0b;
       color: #0f172a;
@@ -516,7 +481,7 @@
       cursor: pointer;
     }
 
-    /* ================= الشريط السفلي وخانة صيغة الحفظ ================= */
+    /* ================= الشريط السفلي ================= */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -638,17 +603,22 @@
       cursor: pointer;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
 
-    .picker-item:hover:not(.disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .picker-item:hover:not(.disabled) { filter: brightness(0.97); }
     .picker-item.disabled { background: #f1f5f9; opacity: 0.65; cursor: not-allowed; }
+    .picker-item.heat-recent { background: #fff1f2; border-color: #fda4af; }
+    .picker-item.heat-medium { background: #fffbeb; border-color: #fcd34d; }
+    .picker-item.heat-priority { background: #ecfdf5; border-color: #6ee7b7; }
+
+    .school-info-col { display: flex; flex-direction: column; gap: 3px; }
 
     .picker-tag { font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; font-weight: 800; white-space: nowrap; }
-    .tag-avail { background: var(--emerald-soft); color: var(--emerald); }
-    .tag-prev { background: var(--amber-soft); color: var(--amber); }
-    .tag-recent { background: var(--rose-soft); color: var(--rose); }
+    .tag-avail { background: #d1fae5; color: var(--emerald); }
+    .tag-prev { background: #fef3c7; color: var(--amber); }
+    .tag-recent { background: #ffe4e6; color: var(--rose); }
     .tag-used { background: #e2e8f0; color: #475569; }
 
     .add-row { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -686,32 +656,19 @@
     @media (max-width: 720px) {
       .controls-grid { grid-template-columns: 1fr; }
       table.interactive-table thead { display: none; }
-      table.interactive-table tbody tr {
-        display: flex;
-        flex-direction: column;
-        padding: 13px;
-        gap: 9px;
-      }
+      table.interactive-table tbody tr { display: flex; flex-direction: column; padding: 13px; gap: 9px; }
       table.interactive-table td { padding: 0; width: 100% !important; }
       .col-date { display: flex; justify-content: space-between; align-items: center; }
       .format-select { width: 125px; font-size: 0.8rem; }
       .btn-export-run { font-size: 0.86rem; }
     }
 
-    /* ================= قالب توليد PDF الرسمي ================= */
-    #pdfRenderWrapper {
+    /* ================= تنسيق الطباعة الرسمي (A4 بدون صفحات بيضاء) ================= */
+    #printSheet {
       display: none;
-      width: 794px;
       background: #ffffff;
       color: #000000;
-      padding: 24px 28px;
       direction: rtl;
-      margin: 0 auto;
-    }
-
-    #pdfRenderWrapper.rendering {
-      display: block;
-      position: static;
     }
 
     .official-header {
@@ -719,11 +676,11 @@
       justify-content: space-between;
       align-items: flex-start;
       border-bottom: 2px solid #000;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .official-right { font-weight: 800; font-size: 13px; line-height: 1.6; }
+    .official-right { font-weight: 800; font-size: 13px; line-height: 1.5; }
     .official-center { text-align: center; }
     .official-center h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; text-decoration: underline; }
 
@@ -732,31 +689,33 @@
       justify-content: space-between;
       background: #f3f4f6;
       border: 1.5px solid #000;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 6px;
       font-weight: 800;
       font-size: 13px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    table.print-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-
-    table.print-table th, table.print-table td {
-      border: 1.5px solid #000;
-      padding: 6px 8px;
-      text-align: right;
-    }
-
+    table.print-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.print-table th, table.print-table td { border: 1.5px solid #000; padding: 5px 7px; text-align: right; }
     table.print-table th { background: #e5e7eb; font-weight: 800; text-align: center; }
     table.print-table td.center { text-align: center; }
 
     .official-footer {
       display: flex;
       justify-content: space-between;
-      margin-top: 22px;
+      margin-top: 18px;
       padding: 0 24px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      #loginScreen, #appScreen, .modal, .undo-toast { display: none !important; }
+      #printSheet { display: block !important; width: 100% !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
   </style>
 </head>
@@ -787,7 +746,7 @@
           <div class="brand-icon">📅</div>
           <div>
             <h1>منظومة خط سير التوجيه الفني</h1>
-            <p>نسخة مستقلة لكل موجه • بحث فوري • تصدير PDF و Excel</p>
+            <p>نسخة مستقلة لكل موجه • خريطة تدوير ملونة • تصدير PDF و Excel</p>
           </div>
         </div>
         <div class="header-actions">
@@ -818,12 +777,12 @@
 
   <div class="container">
     <div class="inapp-warning" id="inAppWarning">
-      ⚠️ تنبيه: أنت تفتح الرابط من متصفح داخلي (مثل واتساب). لضمان حفظ بيانات حسابك وتثبيت التطبيق، افتحه في Chrome / Safari.
+      ⚠️ تنبيه: أنت تفتح الرابط من متصفح داخلي (مثل واتساب). لضمان حفظ بيانات حسابك وتصدير PDF، افتحه في Chrome / Safari.
     </div>
 
     <div class="tracker-card">
       <div class="tracker-top" onclick="toggleTracker()">
-        <span>🧠 ذاكرة التدوير الخاصة بحسابك (سجل زيارات المدارس)</span>
+        <span>🧠 ذاكرة التدوير الملونة (أخضر = أولوية • أصفر = الشهر الماضي • أحمر = حديثة)</span>
         <span id="trackerArrow">▼ عرض السجل</span>
       </div>
       <div class="tracker-grid" id="trackerGrid" style="display:none;"></div>
@@ -853,17 +812,17 @@
   <div class="bottom-dock">
     <div class="export-group">
       <select id="exportFormatSelect" class="format-select" aria-label="صيغة الحفظ">
-        <option value="pdf">📄 صيغة PDF</option>
-        <option value="excel">📊 صيغة Excel</option>
+        <option value="pdf">📄 حفظ PDF</option>
+        <option value="excel">📊 ملف Excel</option>
       </select>
-      <button class="btn-export-run" id="exportRunBtn" onclick="handleExport()">✅ حفظ ومشاركة الملف</button>
+      <button class="btn-export-run" id="exportRunBtn" onclick="handleExport()">✅ حفظ / طباعة الملف</button>
     </div>
     <button class="btn-wa" onclick="shareWhatsApp()">📤 نص واتساب</button>
   </div>
 </div>
 
-<!-- ==================== قالب PDF الرسمي (A4) ==================== -->
-<div id="pdfRenderWrapper">
+<!-- ==================== قالب الطباعة الرسمي (A4) ==================== -->
+<div id="printSheet">
   <div class="official-header">
     <div class="official-right">
       <div>مديرية التربية والتعليم</div>
@@ -910,7 +869,7 @@
   <div class="modal-box">
     <div class="modal-header">
       <div>
-        <h3 style="margin:0; font-size:1.05rem;">🏫 اختر المدرسة</h3>
+        <h3 style="margin:0; font-size:1.05rem;">🏫 اختر المدرسة (مرتبة حسب الأقدم زيارة)</h3>
         <div id="pickerDateSubtitle" style="font-size:0.8rem; color:var(--accent); font-weight:700; margin-top:2px;"></div>
       </div>
       <button onclick="closeSchoolPicker()" style="border:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:8px; font-weight:800; cursor:pointer;">إغلاق ✖</button>
@@ -1001,7 +960,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'tawgeeh-multi-v2';
+        const CACHE = 'tawgeeh-multi-v3';
         self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
         self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
       `;
@@ -1213,6 +1172,49 @@
     return history;
   }
 
+  // ================= التدرج اللوني لآخر زيارة + اسم اليوم والتاريخ =================
+  function getVisitHeatInfo(prevIso, currentYm) {
+    if (!prevIso) {
+      return {
+        heatClass: 'heat-priority',
+        badgeClass: 'tag-avail',
+        badgeText: '⭐ أولوية (لم تُزر)',
+        subText: 'لم يسبق زيارتها في السجلات السابقة'
+      };
+    }
+
+    const [py, pm, pd] = prevIso.split('-').map(Number);
+    const prevDateObj = new Date(py, pm - 1, pd);
+    const dayName = ARABIC_DAYS[prevDateObj.getDay()];
+
+    const [cy, cm] = currentYm.split('-').map(Number);
+    const refDate = new Date(cy, cm - 1, 1);
+    const diffDays = Math.max(1, Math.round((refDate - prevDateObj) / (1000 * 60 * 60 * 24)));
+
+    if (diffDays <= 14) {
+      return {
+        heatClass: 'heat-recent',
+        badgeClass: 'tag-recent',
+        badgeText: `🔴 حديثة (${diffDays} يوم)`,
+        subText: `آخر زيارة: ${dayName} ${prevIso}`
+      };
+    } else if (diffDays <= 35) {
+      return {
+        heatClass: 'heat-medium',
+        badgeClass: 'tag-prev',
+        badgeText: `🟡 الشهر الماضي (${diffDays} يوم)`,
+        subText: `آخر زيارة: ${dayName} ${prevIso}`
+      };
+    } else {
+      return {
+        heatClass: 'heat-priority',
+        badgeClass: 'tag-avail',
+        badgeText: `🟢 أولوية (${diffDays} يوم)`,
+        subText: `آخر زيارة: ${dayName} ${prevIso}`
+      };
+    }
+  }
+
   function isVisitedLast7DaysOfPrevMonth(prevIso, currentYm) {
     if (!prevIso) return false;
     const [cy, cm] = currentYm.split('-').map(Number);
@@ -1362,7 +1364,10 @@
     const container = document.getElementById('pickerListContainer');
     container.innerHTML = '';
 
-    const filtered = schools.filter(s => !query || s.includes(query));
+    const filtered = schools
+      .filter(s => !query || s.includes(query))
+      .sort((a, b) => (prevHistory[a] || '0000-00-00').localeCompare(prevHistory[b] || '0000-00-00'));
+
     if (filtered.length === 0) {
       container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted); font-weight:700;">لا توجد مدرسة مطابقة لبحثك</div>`;
       return;
@@ -1371,21 +1376,27 @@
     filtered.forEach(school => {
       const usedDay = visitedThisMonth[school];
       const prevDate = prevHistory[school];
-      const isRecent = isVisitedLast7DaysOfPrevMonth(prevDate, ym);
       const isDisabled = Boolean(usedDay);
+      const heat = getVisitHeatInfo(prevDate, ym);
 
-      let badgeHtml = `<span class="picker-tag tag-avail">متاحة</span>`;
+      let itemClass = `picker-item ${isDisabled ? 'disabled' : heat.heatClass}`;
+      let badgeHtml = `<span class="picker-tag ${heat.badgeClass}">${heat.badgeText}</span>`;
+      let subHtml = `<span class="school-sub-date">📅 ${heat.subText}</span>`;
+
       if (usedDay) {
-        badgeHtml = `<span class="picker-tag tag-used">✓ مختارة (${usedDay.dayName} ${usedDay.shortDate.slice(0,5)})</span>`;
-      } else if (isRecent) {
-        badgeHtml = `<span class="picker-tag tag-recent">⚠️ زُيرت الأسبوع الماضي (${prevDate})</span>`;
-      } else if (prevDate) {
-        badgeHtml = `<span class="picker-tag tag-prev">🕒 آخر زيارة: ${prevDate}</span>`;
+        badgeHtml = `<span class="picker-tag tag-used">✓ مختارة هذا الشهر</span>`;
+        subHtml = `<span class="school-sub-date" style="color:var(--muted);">مجدولة يوم: ${usedDay.dayName} ${usedDay.iso}</span>`;
       }
 
       const item = document.createElement('div');
-      item.className = `picker-item ${isDisabled ? 'disabled' : ''}`;
-      item.innerHTML = `<span style="font-weight:700; font-size:0.92rem;">${school}</span>${badgeHtml}`;
+      item.className = itemClass;
+      item.innerHTML = `
+        <div class="school-info-col">
+          <span style="font-weight:800; font-size:0.93rem;">${school}</span>
+          ${subHtml}
+        </div>
+        ${badgeHtml}
+      `;
 
       if (!isDisabled) {
         item.onclick = () => {
@@ -1475,23 +1486,35 @@
 
     const trackerGrid = document.getElementById('trackerGrid');
     trackerGrid.innerHTML = '';
-    schools.forEach(s => {
+
+    const sortedSchoolsForTracker = [...schools].sort((a, b) =>
+      (prevHistory[a] || '0000-00-00').localeCompare(prevHistory[b] || '0000-00-00')
+    );
+
+    sortedSchoolsForTracker.forEach(s => {
       const thisM = visitedThisMonth[s];
       const lastPrev = prevHistory[s];
-      let noteHtml = `<span class="history-note">لم تُزر مؤخراً</span>`;
+      const heat = getVisitHeatInfo(lastPrev, ym);
+
+      let pillClass = `school-pill ${thisM ? 'this-month' : heat.heatClass}`;
+      let noteHtml = `<span class="school-sub-date">📅 ${heat.subText}</span>`;
+
       if (thisM) {
-        noteHtml = `<span class="history-note" style="color:var(--emerald);">✅ هذا الشهر: ${thisM.dayName} ${thisM.shortDate.slice(0,5)}</span>`;
-      } else if (lastPrev) {
-        noteHtml = `<span class="history-note">🕒 آخر زيارة سابقة: ${lastPrev}</span>`;
+        noteHtml = `<span class="history-note" style="color:var(--emerald);">✅ مجدولة هذا الشهر: ${thisM.dayName} ${thisM.iso}</span>`;
       }
 
       trackerGrid.innerHTML += `
-        <div class="school-pill ${thisM ? 'this-month' : ''}">
-          <div>${thisM ? '✅' : '🏫'} ${s}</div>
+        <div class="${pillClass}">
+          <div style="font-weight:800;">${thisM ? '✅' : '🏫'} ${s}</div>
           ${noteHtml}
         </div>
       `;
     });
+
+    if (Object.keys(data).length === 0 && Object.keys(prevHistory).length > 0) {
+      trackerGrid.style.display = 'grid';
+      document.getElementById('trackerArrow').textContent = '▲ إخفاء';
+    }
 
     workDays.forEach(wd => {
       const entry = data[wd.iso] || { type: 'school', schools: [], note: '' };
@@ -1565,7 +1588,7 @@
     });
   }
 
-  // ================= بناء صفوف التصدير =================
+  // ================= بناء صفوف التصدير والطباعة =================
   function getStructuredReportRows() {
     const ym = monthPicker.value;
     const workDays = getWorkDays(ym);
@@ -1648,8 +1671,37 @@
     if (format === 'excel') {
       await generateAndShareExcel(ym, year, month);
     } else {
-      await generateAndSharePDF(ym, year, month);
+      exportOfficialPDF(ym, year, month);
     }
+  }
+
+  // طباعة/حفظ PDF أصلي عبر محرك المتصفح (مضمون 100% بدون أي صفحات بيضاء على ويندوز وأندرويد)
+  function exportOfficialPDF(ym, year, month) {
+    const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
+    const { rows, activeDays } = getStructuredReportRows();
+
+    document.getElementById('pMonthTitle').textContent = monthTitle;
+    document.getElementById('pSupName').textContent = supervisorInput.value || '....................................';
+    document.getElementById('pSubName').textContent = subjectInput.value || '....................................';
+    document.getElementById('pTodayDate').textContent = new Date().toLocaleDateString('ar-EG');
+    document.getElementById('pActiveDays').textContent = `${activeDays} يوم`;
+
+    const pBody = document.getElementById('printTableBody');
+    pBody.innerHTML = rows.map(r => `
+      <tr>
+        <td class="center">${r.index}</td>
+        <td class="center"><strong>${r.dayName}</strong></td>
+        <td class="center">${r.shortDate}</td>
+        <td class="center">${r.taskLabel}</td>
+        <td><strong>${r.targetLabel}</strong></td>
+        <td>${r.noteLabel}</td>
+      </tr>
+    `).join('');
+
+    const origTitle = document.title;
+    document.title = `خط_سير_${CURRENT_USER}_${ym}`;
+    window.print();
+    setTimeout(() => { document.title = origTitle; }, 1000);
   }
 
   async function generateAndShareExcel(ym, year, month) {
@@ -1686,100 +1738,6 @@
       } catch (e) {}
     }
     XLSX.writeFile(wb, fileName);
-  }
-
-  async function generateAndSharePDF(ym, year, month) {
-    const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
-    const { rows, activeDays } = getStructuredReportRows();
-
-    document.getElementById('pMonthTitle').textContent = monthTitle;
-    document.getElementById('pSupName').textContent = supervisorInput.value || '....................................';
-    document.getElementById('pSubName').textContent = subjectInput.value || '....................................';
-    document.getElementById('pTodayDate').textContent = new Date().toLocaleDateString('ar-EG');
-    document.getElementById('pActiveDays').textContent = `${activeDays} يوم`;
-
-    const pBody = document.getElementById('printTableBody');
-    pBody.innerHTML = rows.map(r => `
-      <tr>
-        <td class="center">${r.index}</td>
-        <td class="center"><strong>${r.dayName}</strong></td>
-        <td class="center">${r.shortDate}</td>
-        <td class="center">${r.taskLabel}</td>
-        <td><strong>${r.targetLabel}</strong></td>
-        <td>${r.noteLabel}</td>
-      </tr>
-    `).join('');
-
-    const btn = document.getElementById('exportRunBtn');
-    const originalText = btn.textContent;
-    btn.textContent = '⏳ جاري التجهيز...';
-    btn.disabled = true;
-
-    const appScreen = document.getElementById('appScreen');
-    const element = document.getElementById('pdfRenderWrapper');
-    const fileName = `خط_سير_${CURRENT_USER}_${ym}.pdf`;
-    const savedScrollY = window.scrollY;
-
-    // إخفاء التطبيق مؤقتاً وإظهار القالب في أعلى الصفحة لضمان عدم وجود إزاحة بيضاء على الويندوز والأندرويد
-    appScreen.style.display = 'none';
-    element.classList.add('rendering');
-    window.scrollTo(0, 0);
-
-    await new Promise(resolve => setTimeout(resolve, 450));
-
-    try {
-      if (typeof html2pdf !== 'undefined') {
-        const opt = {
-          margin: [8, 8, 8, 8],
-          filename: fileName,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 794 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-
-        const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
-        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
-
-        // استعادة الواجهة قبل فتح نافذة المشاركة أو التحميل
-        element.classList.remove('rendering');
-        appScreen.style.display = 'block';
-        window.scrollTo(0, savedScrollY);
-
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-          try {
-            await navigator.share({ files: [pdfFile], title: `خط سير التوجيه - ${monthTitle}` });
-          } catch (shareErr) {
-            // في حال إلغاء نافذة المشاركة يتم تحميل الملف مباشرة كبديل
-            const url = URL.createObjectURL(pdfBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = fileName;
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-          }
-        } else {
-          // على الويندوز وأجهزة سطح المكتب يتم التحميل المباشر فوراً
-          const url = URL.createObjectURL(pdfBlob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-      } else {
-        window.print();
-      }
-    } catch (err) {
-      console.error(err);
-      alert('حدث خطأ أثناء إنشاء ملف الـ PDF، يرجى المحاولة مرة أخرى.');
-    } finally {
-      element.classList.remove('rendering');
-      appScreen.style.display = 'block';
-      window.scrollTo(0, savedScrollY);
-      btn.textContent = originalText;
-      btn.disabled = false;
-    }
   }
 
   async function shareWhatsApp() {
@@ -1965,7 +1923,7 @@
 
   monthPicker.addEventListener('change', render);
 
-  // التشغيل الأولي: استعادة آخر مستخدم نشط أو عرض شاشة الدخول
+  // التشغيل الأولي
   (function initApp() {
     const lastUserRaw = localStorage.getItem('tawgeeh_last_active_user');
     if (lastUserRaw) {
