@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>منظومة خط سير التوجيه الفني</title>
+  <link id="pwaManifest" rel="manifest">
+  <!-- خط Cairo ومكتبة توليد PDF المباشر -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-mid: #1e3a8a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+    }
+
+    /* ================= الهيدر الاحترافي ================= */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: white;
+      padding: 18px 16px 28px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 13px;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .btn-header {
+      border: none;
+      padding: 7px 13px;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+
+    .btn-auto { background: #10b981; color: white; }
+    .btn-manage { background: #f59e0b; color: #0f172a; }
+    .btn-install { background: #38bdf8; color: #0f172a; display: none; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .input-box label {
+      display: block;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .input-box input {
+      width: 100%;
+      height: 48px;
+      padding: 8px 12px;
+      border: 2px solid transparent;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: white;
+    }
+
+    input[type="month"] {
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    input[type="month"]::-webkit-calendar-picker-indicator {
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      background-color: var(--accent-soft);
+      padding: 5px;
+      border-radius: 8px;
+      border: 1.5px solid #93c5fd;
+    }
+
+    .inapp-warning {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: -14px auto 0;
+      padding: 0 14px;
+    }
+
+    /* ================= متتبع التدوير ================= */
+    .tracker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary-mid);
+    }
+
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .school-pill {
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .school-pill.this-month {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .school-pill .history-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ================= الجدول التفاعلي ================= */
+    .table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    table.interactive-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.interactive-table thead th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 13px 16px;
+      text-align: right;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table.interactive-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    table.interactive-table tbody tr.row-school { background: var(--emerald-soft); }
+    table.interactive-table tbody tr.row-admin { background: var(--amber-soft); }
+    table.interactive-table tbody tr.row-custom { background: var(--purple-soft); }
+    table.interactive-table tbody tr.row-holiday { background: #f1f5f9; opacity: 0.82; }
+
+    table.interactive-table td {
+      padding: 11px 14px;
+      vertical-align: middle;
+    }
+
+    .col-date { width: 170px; white-space: nowrap; }
+    .col-type { width: 190px; }
+
+    .date-text {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: block;
+    }
+
+    .day-badge {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    select.ui-select, input.ui-input, textarea.ui-textarea {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: white;
+      color: var(--text);
+    }
+
+    select.ui-select, input.ui-input { height: 42px; }
+
+    .school-trigger-btn {
+      flex: 1;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: white;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .school-trigger-btn.has-school {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .details-stack { display: flex; flex-direction: column; gap: 7px; }
+    .details-row { display: flex; gap: 7px; align-items: center; }
+
+    .btn-second-school {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .status-banner {
+      flex: 1;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .status-banner.admin { background: #fef3c7; color: var(--amber); border: 1px solid var(--amber-border); }
+    .status-banner.custom { background: #ede9fe; color: var(--purple); border: 1px solid #c4b5fd; }
+    .status-banner.holiday { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+
+    .btn-clear {
+      height: 42px;
+      width: 42px;
+      border-radius: 10px;
+      border: 1px solid #fecdd3;
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ================= شريط التراجع ================= */
+    .undo-toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130px);
+      background: #0f172a;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      z-index: 150;
+      transition: transform 0.25s ease;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .undo-toast.show { transform: translateX(-50%) translateY(0); }
+
+    .undo-toast button {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= الشريط السفلي ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 90;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-pdf {
+      flex: 1;
+      max-width: 460px;
+      height: 50px;
+      background: linear-gradient(135deg, #047857, #10b981);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-wa {
+      height: 50px;
+      padding: 0 18px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* ================= النوافذ المنبثقة ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-box {
+      background: white;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .picker-search {
+      width: 100%;
+      height: 46px;
+      padding: 10px 14px;
+      border: 2px solid var(--accent);
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .picker-item {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .picker-item:hover:not(.disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .picker-item.disabled {
+      background: #f1f5f9;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .picker-tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag-avail { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-prev { background: var(--amber-soft); color: var(--amber); }
+    .tag-recent { background: var(--rose-soft); color: var(--rose); }
+    .tag-used { background: #e2e8f0; color: #475569; }
+
+    .add-row { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .btn-add {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .manage-list {
+      max-height: 165px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      margin-bottom: 14px;
+    }
+
+    .manage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      .controls-grid { grid-template-columns: 1fr; }
+      table.interactive-table thead { display: none; }
+      table.interactive-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        padding: 13px;
+        gap: 9px;
+      }
+      table.interactive-table td { padding: 0; width: 100% !important; }
+      .col-date {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* ================= قالب توليد PDF الرسمي النظيف ================= */
+    #pdfRenderWrapper {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 794px; /* عرض A4 القياسي بالبكسل */
+      background: white;
+      color: #000;
+      padding: 24px 28px;
+      direction: rtl;
+    }
+
+    .official-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .official-right { font-weight: 800; font-size: 13px; line-height: 1.6; }
+    .official-center { text-align: center; }
+    .official-center h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; text-decoration: underline; }
+
+    .official-meta {
+      display: flex;
+      justify-content: space-between;
+      background: #f3f4f6;
+      border: 1.5px solid #000;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    table.print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.print-table th, table.print-table td {
+      border: 1.5px solid #000;
+      padding: 6px 8px;
+      text-align: right;
+    }
+
+    table.print-table th {
+      background: #e5e7eb;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    table.print-table td.center { text-align: center; }
+
+    .official-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding: 0 24px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== واجهة التطبيق التفاعلية ==================== -->
+<div id="appScreen">
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-icon">📅</div>
+          <div>
+            <h1>منظومة خط سير التوجيه الفني</h1>
+            <p>تطبيق ذكي (PWA) • بحث فوري • ذاكرة تدوير • توليد PDF مباشر</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="stat-badge" id="schoolsStat">المدارس: 0 / 23</span>
+          <button class="btn-header btn-install" id="installPwaBtn">📲 تثبيت التطبيق</button>
+          <button class="btn-header btn-auto" onclick="autoFillRemainingDays()">✨ توزيع تلقائي ذكي</button>
+          <button class="btn-header btn-manage" onclick="openManageModal()">⚙️ الإدارة والنسخ الاحتياطي</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="input-box">
+          <label for="monthPicker">📆 الشهر والسنة (اضغط على التقويم):</label>
+          <input type="month" id="monthPicker">
+        </div>
+        <div class="input-box">
+          <label for="supervisorInput">👤 اسم الموجه:</label>
+          <input type="text" id="supervisorInput" placeholder="اكتب اسم الموجه...">
+        </div>
+        <div class="input-box">
+          <label for="subjectInput">📚 التخصص / المادة:</label>
+          <input type="text" id="subjectInput" placeholder="اكتب التخصص...">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="inapp-warning" id="inAppWarning">
+      ⚠️ تنبيه: أنت تفتح الملف من متصفح داخلي (مثل واتساب). لضمان حفظ بياناتك وتثبيت التطبيق، اضغط على النقاط الثلاث بالأعلى واختر "الفتح في Chrome / المتصفح".
+    </div>
+
+    <div class="tracker-card">
+      <div class="tracker-top" onclick="toggleTracker()">
+        <span>🧠 ذاكرة التدوير (سجل زيارات المدارس هذا الشهر والأسابيع السابقة)</span>
+        <span id="trackerArrow">▼ عرض السجل</span>
+      </div>
+      <div class="tracker-grid" id="trackerGrid" style="display:none;"></div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="interactive-table">
+        <thead>
+          <tr>
+            <th>التاريخ واليوم</th>
+            <th>نوع المهمة</th>
+            <th>التفاصيل (المدرسة / خط السير)</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- شريط التراجع السريع -->
+<div class="undo-toast" id="undoToast">
+  <span>تم مسح بيانات اليوم</span>
+  <button onclick="performUndo()">↩ تراجع</button>
+</div>
+
+<!-- الشريط السفلي -->
+<div class="bottom-dock">
+  <button class="btn-pdf" id="generatePdfBtn" onclick="validateAndGeneratePDF()">📄 إكمال وإنشاء ملف PDF ومشاركته</button>
+  <button class="btn-wa" onclick="shareWhatsApp()">📤 نص واتساب</button>
+</div>
+
+<!-- ==================== قالب توليد PDF الرسمي (A4) ==================== -->
+<div id="pdfRenderWrapper">
+  <div class="official-header">
+    <div class="official-right">
+      <div>مديرية التربية والتعليم</div>
+      <div>إدارة كفر الشيخ التعليمية</div>
+      <div>التوجيه الفني المختص</div>
+    </div>
+    <div class="official-center">
+      <h2>خطة وخط سير التوجيه الفني</h2>
+      <div style="font-weight:700; font-size:14px;">عن شهر <span id="pMonthTitle"></span></div>
+    </div>
+    <div style="width:140px; text-align:left; font-size:11.5px; font-weight:700; line-height:1.5;">
+      تاريخ التحرير: <span id="pTodayDate"></span><br>
+      أيام العمل الفعلية: <span id="pActiveDays"></span>
+    </div>
+  </div>
+
+  <div class="official-meta">
+    <span>اسم الموجه: <span id="pSupName">....................................</span></span>
+    <span>التخصص: <span id="pSubName">....................................</span></span>
+  </div>
+
+  <table class="print-table">
+    <thead>
+      <tr>
+        <th style="width:32px;">م</th>
+        <th style="width:80px;">اليوم</th>
+        <th style="width:98px;">التاريخ</th>
+        <th style="width:125px;">نوع المهمة</th>
+        <th>المدرسة / جهة خط السير</th>
+        <th style="width:95px;">ملاحظات</th>
+      </tr>
+    </thead>
+    <tbody id="printTableBody"></tbody>
+  </table>
+
+  <div class="official-footer">
+    <div>توقيع الموجه: ............................</div>
+    <div>يعتمد / الموجه الأول: ............................</div>
+  </div>
+</div>
+
+<!-- ==================== نافذة البحث الذكي لاختيار المدرسة ==================== -->
+<div class="modal" id="schoolPickerModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h3 style="margin:0; font-size:1.05rem;">🏫 اختر المدرسة</h3>
+        <div id="pickerDateSubtitle" style="font-size:0.8rem; color:var(--accent); font-weight:700; margin-top:2px;"></div>
+      </div>
+      <button onclick="closeSchoolPicker()" style="border:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:8px; font-weight:800; cursor:pointer;">إغلاق ✖</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="pickerSearchInput" class="picker-search" placeholder="🔍 اكتب أول حرفين للبحث السريع (مثال: سخا، الطايفة...)">
+      <div id="pickerListContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نافذة الإدارة والنسخ الاحتياطي والمزامنة ==================== -->
+<div class="modal" id="manageModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="margin:0; font-size:1.05rem;">⚙️ الإدارة والنسخ الاحتياطي</h3>
+      <button onclick="closeManageModal()" style="border:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:8px; font-weight:800; cursor:pointer;">إغلاق ✖</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; color:var(--primary-mid);">🏫 إضافة مدرسة جديدة:</div>
+      <div class="add-row">
+        <input type="text" id="newSchoolInput" class="ui-input" placeholder="اكتب اسم المدرسة الجديدة...">
+        <button class="btn-add" onclick="addNewSchool()">+ إضافة</button>
+      </div>
+      <div class="manage-list" id="schoolsManageList"></div>
+
+      <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; color:var(--purple);">📌 إضافة نوع مهمة جديد:</div>
+      <div class="add-row">
+        <input type="text" id="newTaskInput" class="ui-input" placeholder="مثال: لجان امتحانات، تدريب...">
+        <button class="btn-add" style="background:var(--purple);" onclick="addNewTaskType()">+ إضافة</button>
+      </div>
+      <div class="manage-list" id="tasksManageList" style="max-height:110px;"></div>
+
+      <!-- المزامنة السريعة بكود نصي أو ملف JSON -->
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:10px;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--primary); margin-bottom:6px;">🔐 أمان البيانات ونقلها لجهاز آخر:</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <button onclick="copySyncCode()" style="background:var(--accent); color:white; border:none; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">📋 نسخ كود المزامنة النصي</button>
+          <button onclick="exportAllData()" style="background:#0f172a; color:white; border:none; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">💾 تحميل ملف JSON</button>
+          <label style="background:#e2e8f0; color:#0f172a; padding:7px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;">
+            📂 استيراد JSON
+            <input type="file" accept=".json" onchange="importAllData(event)" style="display:none;">
+          </label>
+        </div>
+        <div class="add-row" style="margin-bottom:0;">
+          <input type="text" id="syncCodeInput" class="ui-input" style="height:36px; font-size:0.8rem;" placeholder="لصق كود المزامنة هنا لاسترجاع البيانات...">
+          <button class="btn-add" style="background:var(--emerald); font-size:0.8rem;" onclick="restoreFromSyncCode()">استرجاع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ================= إعداد PWA (Manifest + Service Worker) =================
+  (function setupPWA() {
+    const manifestData = {
+      name: "منظومة خط سير التوجيه الفني",
+      short_name: "خط السير",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#f1f5f9",
+      theme_color: "#0f172a",
+      icons: [{
+        src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a8a'/><text y='.9em' font-size='70' x='12'>📅</text></svg>",
+        sizes: "192x192",
+        type: "image/svg+xml"
+      }]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+    document.getElementById('pwaManifest').href = URL.createObjectURL(manifestBlob);
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const swCode = `
+        const CACHE = 'tawgeeh-v1';
+        self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
+        self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+  })();
+
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const btn = document.getElementById('installPwaBtn');
+    btn.style.display = 'inline-flex';
+    btn.onclick = async () => {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      btn.style.display = 'none';
+    };
+  });
+
+  if (/FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent)) {
+    document.getElementById('inAppWarning').style.display = 'block';
+  }
+
+  // ================= البيانات الأساسية =================
+  const DEFAULT_SCHOOLS = [
+    "احمد فتحي عدوي الابتدائية",
+    "الشهيد محمد الشحات نصر غازى",
+    "مصطفى هلال بنين الثانوية",
+    "ابو عمر تعليم اساسي",
+    "سخا الابتدائيه القديمه",
+    "حسني محمد زهرة بنين الإعدادية",
+    "ميزار تعليم اساسي",
+    "قراجة تعليم اساسي",
+    "دفرية الاعدادية",
+    "العونة تعليم اساسي",
+    "كفر الطايفة الإعدادية",
+    "الطايفة الإعدادية",
+    "كفر الطايفة الابتدائية",
+    "القنطرة الجديدة الإبتدائية",
+    "الطايفة الابتدائية",
+    "القنطرة البيضاء القديمة الإبتدائية",
+    "الثانوية التجارية بنين",
+    "سخا النموذجيه تعليم اساسي",
+    "دفرية القديمة الابتدائية",
+    "عزبه سلام تعليم أساسي",
+    "ابراهيم الشناوي بنات الثانوية",
+    "دفرية الجديدة الابتدائية",
+    "الشهيد عبده متولى علام الابتدائية"
+  ];
+
+  const DEFAULT_TASK_TYPES = [
+    { id: 'school', label: '🏫 زيارة مدرسة', category: 'school' },
+    { id: 'admin_dept', label: '🏛️ ديوان الإدارة', category: 'admin', detail: 'ديوان الإدارة التعليمية' },
+    { id: 'admin_dir', label: '🏢 ديوان المديرية', category: 'admin', detail: 'ديوان المديرية التعليمية' },
+    { id: 'mission', label: '📋 مأمورية / اجتماع', category: 'custom', detail: 'مأمورية عمل / اجتماع بالتوجيه' },
+    { id: 'holiday', label: '🏖️ إجازة رسمية / عارضة', category: 'holiday', detail: 'إجازة رسمية / اعتيادية' }
+  ];
+
+  const ARABIC_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function getSchoolsList() {
+    const saved = localStorage.getItem('custom_schools_list');
+    return saved ? JSON.parse(saved) : [...DEFAULT_SCHOOLS];
+  }
+  function saveSchoolsList(list) { localStorage.setItem('custom_schools_list', JSON.stringify(list)); }
+
+  function getTaskTypes() {
+    const saved = localStorage.getItem('custom_task_types');
+    return saved ? JSON.parse(saved) : [...DEFAULT_TASK_TYPES];
+  }
+  function saveTaskTypes(list) { localStorage.setItem('custom_task_types', JSON.stringify(list)); }
+
+  const monthPicker = document.getElementById('monthPicker');
+  const supervisorInput = document.getElementById('supervisorInput');
+  const subjectInput = document.getElementById('subjectInput');
+
+  supervisorInput.value = localStorage.getItem('tawgeeh_sup') || '';
+  subjectInput.value = localStorage.getItem('tawgeeh_sub') || '';
+  supervisorInput.addEventListener('input', () => localStorage.setItem('tawgeeh_sup', supervisorInput.value));
+  subjectInput.addEventListener('input', () => localStorage.setItem('tawgeeh_sub', subjectInput.value));
+
+  const now = new Date();
+  monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+  function getWorkDays(yearMonth) {
+    const [year, month] = yearMonth.split('-').map(Number);
+    const totalDays = new Date(year, month, 0).getDate();
+    const list = [];
+    for (let d = 1; d <= totalDays; d++) {
+      const dt = new Date(year, month - 1, d);
+      const dayIdx = dt.getDay();
+      if (dayIdx >= 0 && dayIdx <= 4) {
+        const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        list.push({
+          iso,
+          dayName: ARABIC_DAYS[dayIdx],
+          shortDate: `${String(d).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`
+        });
+      }
+    }
+    return list;
+  }
+
+  function loadMonthPlan(ym) {
+    const raw = localStorage.getItem(`pro_plan_${ym}`);
+    return raw ? JSON.parse(raw) : {};
+  }
+
+  function saveMonthPlan(ym, data) {
+    localStorage.setItem(`pro_plan_${ym}`, JSON.stringify(data));
+  }
+
+  function getPreviousVisitsHistory(currentYm) {
+    const history = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('pro_plan_')) {
+        const ym = key.replace('pro_plan_', '');
+        if (ym < currentYm) {
+          const plan = JSON.parse(localStorage.getItem(key) || '{}');
+          Object.entries(plan).forEach(([iso, entry]) => {
+            if (entry && entry.type === 'school' && Array.isArray(entry.schools)) {
+              entry.schools.forEach(s => {
+                if (s && (!history[s] || iso > history[s])) history[s] = iso;
+              });
+            }
+          });
+        }
+      }
+    }
+    return history;
+  }
+
+  function isVisitedLast7DaysOfPrevMonth(prevIso, currentYm) {
+    if (!prevIso) return false;
+    const [cy, cm] = currentYm.split('-').map(Number);
+    const firstOfCurrent = new Date(cy, cm - 1, 1);
+    const prevDate = new Date(prevIso);
+    const diffDays = (firstOfCurrent - prevDate) / (1000 * 60 * 60 * 24);
+    return diffDays <= 8;
+  }
+
+  // ================= التراجع (Undo) =================
+  let lastUndoState = null;
+  let undoTimer = null;
+
+  function triggerUndoToast(ym, snapshot) {
+    lastUndoState = { ym, snapshot };
+    const toast = document.getElementById('undoToast');
+    toast.classList.add('show');
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => toast.classList.remove('show'), 5000);
+  }
+
+  function performUndo() {
+    if (!lastUndoState) return;
+    saveMonthPlan(lastUndoState.ym, lastUndoState.snapshot);
+    lastUndoState = null;
+    document.getElementById('undoToast').classList.remove('show');
+    render();
+  }
+
+  // ================= تعديل الصفوف =================
+  function updateRowType(iso, newType) {
+    const ym = monthPicker.value;
+    const data = loadMonthPlan(ym);
+    if (!data[iso]) data[iso] = { type: 'school', schools: [], note: '' };
+    data[iso].type = newType;
+    if (newType !== 'school') data[iso].schools = [];
+    saveMonthPlan(ym, data);
+    render();
+  }
+
+  function updateRowNote(iso, noteText) {
+    const ym = monthPicker.value;
+    const data = loadMonthPlan(ym);
+    if (!data[iso]) data[iso] = { type: 'school', schools: [], note: '' };
+    data[iso].note = noteText;
+    saveMonthPlan(ym, data);
+  }
+
+  function clearRow(iso) {
+    const ym = monthPicker.value;
+    const data = loadMonthPlan(ym);
+    const snapshot = JSON.parse(JSON.stringify(data));
+    delete data[iso];
+    saveMonthPlan(ym, data);
+    triggerUndoToast(ym, snapshot);
+    render();
+  }
+
+  function removeSchoolSlot(iso, slotIndex) {
+    const ym = monthPicker.value;
+    const data = loadMonthPlan(ym);
+    if (data[iso] && Array.isArray(data[iso].schools)) {
+      data[iso].schools.splice(slotIndex, 1);
+      saveMonthPlan(ym, data);
+      render();
+    }
+  }
+
+  // ================= البحث الذكي للمدارس =================
+  let activePickerIso = null;
+  let activePickerSlot = 0;
+
+  function openSchoolPicker(iso, slotIndex, dateLabel) {
+    activePickerIso = iso;
+    activePickerSlot = slotIndex;
+    document.getElementById('pickerDateSubtitle').textContent = `التاريخ المحدد: ${dateLabel}`;
+    const searchInp = document.getElementById('pickerSearchInput');
+    searchInp.value = '';
+    renderPickerList('');
+    document.getElementById('schoolPickerModal').classList.add('active');
+    setTimeout(() => searchInp.focus(), 100);
+  }
+
+  function closeSchoolPicker() {
+    document.getElementById('schoolPickerModal').classList.remove('active');
+  }
+
+  document.getElementById('pickerSearchInput').addEventListener('input', e => {
+    renderPickerList(e.target.value.trim());
+  });
+
+  function renderPickerList(query) {
+    const ym = monthPicker.value;
+    const workDays = getWorkDays(ym);
+    const data = loadMonthPlan(ym);
+    const schools = getSchoolsList();
+    const prevHistory = getPreviousVisitsHistory(ym);
+
+    const visitedThisMonth = {};
+    workDays.forEach(wd => {
+      const entry = data[wd.iso];
+      if (entry && entry.type === 'school' && Array.isArray(entry.schools)) {
+        entry.schools.forEach(s => { if (s) visitedThisMonth[s] = wd; });
+      }
+    });
+
+    const container = document.getElementById('pickerListContainer');
+    container.innerHTML = '';
+
+    const filtered = schools.filter(s => !query || s.includes(query));
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted); font-weight:700;">لا توجد مدرسة مطابقة لبحثك</div>`;
+      return;
+    }
+
+    filtered.forEach(school => {
+      const usedDay = visitedThisMonth[school];
+      const prevDate = prevHistory[school];
+      const isRecent = isVisitedLast7DaysOfPrevMonth(prevDate, ym);
+      const isDisabled = Boolean(usedDay);
+
+      let badgeHtml = `<span class="picker-tag tag-avail">متاحة</span>`;
+      if (usedDay) {
+        badgeHtml = `<span class="picker-tag tag-used">✓ مختارة (${usedDay.dayName} ${usedDay.shortDate.slice(0,5)})</span>`;
+      } else if (isRecent) {
+        badgeHtml = `<span class="picker-tag tag-recent">⚠️ زُيرت الأسبوع الماضي (${prevDate})</span>`;
+      } else if (prevDate) {
+        badgeHtml = `<span class="picker-tag tag-prev">🕒 آخر زيارة: ${prevDate}</span>`;
+      }
+
+      const item = document.createElement('div');
+      item.className = `picker-item ${isDisabled ? 'disabled' : ''}`;
+      item.innerHTML = `<span style="font-weight:700; font-size:0.92rem;">${school}</span>${badgeHtml}`;
+
+      if (!isDisabled) {
+        item.onclick = () => {
+          const currentData = loadMonthPlan(ym);
+          if (!currentData[activePickerIso]) currentData[activePickerIso] = { type: 'school', schools: [], note: '' };
+          currentData[activePickerIso].type = 'school';
+          currentData[activePickerIso].schools[activePickerSlot] = school;
+          saveMonthPlan(ym, currentData);
+          closeSchoolPicker();
+          render();
+        };
+      }
+      container.appendChild(item);
+    });
+  }
+
+  // ================= التوزيع التلقائي الذكي =================
+  function autoFillRemainingDays() {
+    const ym = monthPicker.value;
+    const workDays = getWorkDays(ym);
+    const data = loadMonthPlan(ym);
+    const schools = getSchoolsList();
+    const prevHistory = getPreviousVisitsHistory(ym);
+
+    const usedSet = new Set();
+    workDays.forEach(wd => {
+      const entry = data[wd.iso];
+      if (entry && entry.type === 'school' && Array.isArray(entry.schools)) {
+        entry.schools.forEach(s => { if (s) usedSet.add(s); });
+      }
+    });
+
+    const availableSchools = schools
+      .filter(s => !usedSet.has(s))
+      .sort((a, b) => (prevHistory[a] || '0000-00-00').localeCompare(prevHistory[b] || '0000-00-00'));
+
+    if (availableSchools.length === 0) return alert('جميع المدارس موزعة بالفعل في هذا الشهر!');
+
+    let filledCount = 0;
+    workDays.forEach(wd => {
+      const entry = data[wd.iso];
+      const isEmpty = !entry || (entry.type === 'school' && (!entry.schools || entry.schools.filter(Boolean).length === 0));
+      if (isEmpty && availableSchools.length > 0) {
+        data[wd.iso] = { type: 'school', schools: [availableSchools.shift()], note: '' };
+        filledCount++;
+      }
+    });
+
+    if (filledCount === 0) return alert('لا توجد أيام عمل فارغة لتوزيع المدارس عليها.');
+
+    saveMonthPlan(ym, data);
+    render();
+    alert(`✨ تم توزيع ${filledCount} مدرسة تلقائياً حسب الأقدم زيارة!`);
+  }
+
+  function toggleTracker() {
+    const grid = document.getElementById('trackerGrid');
+    const arrow = document.getElementById('trackerArrow');
+    const isHidden = grid.style.display === 'none';
+    grid.style.display = isHidden ? 'grid' : 'none';
+    arrow.textContent = isHidden ? '▲ إخفاء' : '▼ عرض السجل';
+  }
+
+  // ================= عرض الجدول الرئيسي =================
+  function render() {
+    const ym = monthPicker.value;
+    const workDays = getWorkDays(ym);
+    const data = loadMonthPlan(ym);
+    const schools = getSchoolsList();
+    const taskTypes = getTaskTypes();
+    const prevHistory = getPreviousVisitsHistory(ym);
+
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = '';
+
+    const visitedThisMonth = {};
+    workDays.forEach(wd => {
+      const entry = data[wd.iso];
+      if (entry && entry.type === 'school' && Array.isArray(entry.schools)) {
+        entry.schools.forEach(s => { if (s) visitedThisMonth[s] = wd; });
+      }
+    });
+
+    const visitedCount = Object.keys(visitedThisMonth).length;
+    document.getElementById('schoolsStat').textContent = `المدارس: ${visitedCount} / ${schools.length}`;
+
+    const trackerGrid = document.getElementById('trackerGrid');
+    trackerGrid.innerHTML = '';
+    schools.forEach(s => {
+      const thisM = visitedThisMonth[s];
+      const lastPrev = prevHistory[s];
+      let noteHtml = `<span class="history-note">لم تُزر مؤخراً</span>`;
+      if (thisM) {
+        noteHtml = `<span class="history-note" style="color:var(--emerald);">✅ هذا الشهر: ${thisM.dayName} ${thisM.shortDate.slice(0,5)}</span>`;
+      } else if (lastPrev) {
+        noteHtml = `<span class="history-note">🕒 آخر زيارة سابقة: ${lastPrev}</span>`;
+      }
+
+      trackerGrid.innerHTML += `
+        <div class="school-pill ${thisM ? 'this-month' : ''}">
+          <div>${thisM ? '✅' : '🏫'} ${s}</div>
+          ${noteHtml}
+        </div>
+      `;
+    });
+
+    workDays.forEach(wd => {
+      const entry = data[wd.iso] || { type: 'school', schools: [], note: '' };
+      const taskObj = taskTypes.find(t => t.id === entry.type) || taskTypes[0];
+      const chosenSchools = Array.isArray(entry.schools) ? entry.schools.filter(Boolean) : [];
+
+      let rowClass = '';
+      if (taskObj.category === 'school' && chosenSchools.length > 0) rowClass = 'row-school';
+      else if (taskObj.category === 'admin') rowClass = 'row-admin';
+      else if (taskObj.category === 'custom') rowClass = 'row-custom';
+      else if (taskObj.category === 'holiday') rowClass = 'row-holiday';
+
+      const taskOptions = taskTypes.map(t =>
+        `<option value="${t.id}" ${entry.type === t.id ? 'selected' : ''}>${t.label}</option>`
+      ).join('');
+
+      let detailsHtml = '';
+      if (taskObj.category === 'school') {
+        const dateLabel = `${wd.dayName} ${wd.shortDate}`;
+        const firstSchool = chosenSchools[0] || '';
+        const secondSchool = chosenSchools[1] || '';
+
+        detailsHtml = `
+          <div class="details-stack">
+            <div class="details-row">
+              <button type="button" class="school-trigger-btn ${firstSchool ? 'has-school' : ''}" onclick="openSchoolPicker('${wd.iso}', 0, '${dateLabel}')">
+                <span>${firstSchool ? '✅ ' + firstSchool : '🔍 اضغط لاختيار المدرسة...'}</span>
+                <span style="font-size:0.75rem; opacity:0.7;">▼</span>
+              </button>
+              ${firstSchool ? `<button class="btn-clear" title="مسح اليوم" onclick="clearRow('${wd.iso}')">×</button>` : ''}
+            </div>
+            ${firstSchool && !secondSchool ? `<button type="button" class="btn-second-school" onclick="openSchoolPicker('${wd.iso}', 1, '${dateLabel}')">+ إضافة مدرسة ثانية في نفس اليوم</button>` : ''}
+            ${secondSchool ? `
+              <div class="details-row">
+                <button type="button" class="school-trigger-btn has-school" onclick="openSchoolPicker('${wd.iso}', 1, '${dateLabel}')">
+                  <span>✅ ${secondSchool}</span>
+                  <span style="font-size:0.75rem; opacity:0.7;">▼</span>
+                </button>
+                <button class="btn-clear" title="حذف المدرسة الثانية" onclick="removeSchoolSlot('${wd.iso}', 1)">×</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        detailsHtml = `
+          <div class="details-row">
+            <div class="status-banner ${taskObj.category}">${taskObj.detail || taskObj.label}</div>
+            <input type="text" class="ui-input" style="max-width:165px;" placeholder="ملاحظة (اختياري)..." value="${entry.note || ''}" onchange="updateRowNote('${wd.iso}', this.value)">
+            <button class="btn-clear" title="إلغاء" onclick="clearRow('${wd.iso}')">×</button>
+          </div>
+        `;
+      }
+
+      tbody.innerHTML += `
+        <tr class="${rowClass}">
+          <td class="col-date">
+            <span class="date-text">${wd.iso}</span>
+            <span class="day-badge">${wd.dayName}</span>
+          </td>
+          <td class="col-type">
+            <select class="ui-select" onchange="updateRowType('${wd.iso}', this.value)">
+              ${taskOptions}
+            </select>
+          </td>
+          <td>${detailsHtml}</td>
+        </tr>
+      `;
+    });
+  }
+
+  // ================= الفحص وتوليد PDF مباشر في الذاكرة =================
+  async function validateAndGeneratePDF() {
+    const ym = monthPicker.value;
+    const [year, month] = ym.split('-').map(Number);
+    const workDays = getWorkDays(ym);
+    const data = loadMonthPlan(ym);
+    const taskTypes = getTaskTypes();
+    const prevHistory = getPreviousVisitsHistory(ym);
+
+    let emptyDays = 0;
+    let activeDays = 0;
+    let recentWarnings = [];
+
+    workDays.forEach(wd => {
+      const entry = data[wd.iso];
+      const tObj = entry ? taskTypes.find(t => t.id === entry.type) : null;
+      if (!tObj || tObj.category !== 'holiday') activeDays++;
+
+      if (entry && entry.type === 'school' && Array.isArray(entry.schools)) {
+        entry.schools.filter(Boolean).forEach(s => {
+          if (isVisitedLast7DaysOfPrevMonth(prevHistory[s], ym)) {
+            recentWarnings.push(`• ${s} (زُيرت يوم ${prevHistory[s]})`);
+          }
+        });
+      }
+
+      const isFilled = entry && (
+        (entry.type === 'school' && Array.isArray(entry.schools) && entry.schools.filter(Boolean).length > 0) ||
+        entry.type !== 'school'
+      );
+      if (!isFilled) emptyDays++;
+    });
+
+    let warningsText = '';
+    if (emptyDays > 0) warningsText += `- يوجد عدد (${emptyDays}) يوم عمل فارغ لم يُحدد بعد.\n`;
+    if (recentWarnings.length > 0) warningsText += `- مدارس زُيرت في الأسبوع الأخير من الشهر السابق:\n${recentWarnings.join('\n')}\n`;
+
+    if (warningsText && !confirm(`مراجعة ما قبل الاعتماد:\n\n${warningsText}\nهل تريد المتابعة وإنشاء ملف الـ PDF؟`)) {
+      return;
+    }
+
+    // تعبئة قالب الـ PDF
+    const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
+    document.getElementById('pMonthTitle').textContent = monthTitle;
+    document.getElementById('pSupName').textContent = supervisorInput.value || '....................................';
+    document.getElementById('pSubName').textContent = subjectInput.value || '....................................';
+    document.getElementById('pTodayDate').textContent = new Date().toLocaleDateString('ar-EG');
+    document.getElementById('pActiveDays').textContent = `${activeDays} يوم`;
+
+    const pBody = document.getElementById('printTableBody');
+    pBody.innerHTML = '';
+
+    workDays.forEach((wd, idx) => {
+      const entry = data[wd.iso];
+      let taskLabel = '—';
+      let targetLabel = '—';
+      let noteLabel = '';
+
+      if (entry) {
+        const tObj = taskTypes.find(t => t.id === entry.type) || taskTypes[0];
+        const cleanTask = tObj.label.replace(/[\u{1F300}-\u{1F9FF}]/gu, '').trim();
+
+        if (tObj.category === 'school') {
+          const validSchools = (entry.schools || []).filter(Boolean);
+          if (validSchools.length > 0) {
+            taskLabel = 'زيارة مدرسة';
+            targetLabel = validSchools.join(' + ');
+          }
+        } else {
+          taskLabel = cleanTask;
+          targetLabel = tObj.detail || cleanTask;
+          noteLabel = entry.note || '';
+        }
+      }
+
+      pBody.innerHTML += `
+        <tr>
+          <td class="center">${idx + 1}</td>
+          <td class="center"><strong>${wd.dayName}</strong></td>
+          <td class="center">${wd.shortDate}</td>
+          <td class="center">${taskLabel}</td>
+          <td><strong>${targetLabel}</strong></td>
+          <td>${noteLabel}</td>
+        </tr>
+      `;
+    });
+
+    const btn = document.getElementById('generatePdfBtn');
+    const originalText = btn.textContent;
+    btn.textContent = '⏳ جاري تجهيز ملف الـ PDF...';
+    btn.disabled = true;
+
+    const element = document.getElementById('pdfRenderWrapper');
+    const fileName = `خط_سير_التوجيه_${ym}.pdf`;
+
+    try {
+      if (typeof html2pdf !== 'undefined') {
+        const opt = {
+          margin: [8, 8, 8, 8],
+          filename: fileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
+        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+        // مشاركة الملف مباشرة عبر نافذة الموبايل إن كانت مدعومة
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: `خط سير التوجيه - ${monthTitle}`
+          });
+        } else {
+          // تحميل مباشر للملف
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.click();
+        }
+      } else {
+        window.print();
+      }
+    } catch (err) {
+      console.error(err);
+      window.print();
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  // ================= مشاركة نص واتساب =================
+  async function shareWhatsApp() {
+    const ym = monthPicker.value;
+    const [year, month] = ym.split('-').map(Number);
+    const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
+    const workDays = getWorkDays(ym);
+    const data = loadMonthPlan(ym);
+    const taskTypes = getTaskTypes();
+
+    let text = `📋 *خط سير التوجيه الفني - شهر ${monthTitle}*\n`;
+    if (supervisorInput.value) text += `👤 الموجه: ${supervisorInput.value}\n`;
+    if (subjectInput.value) text += `📚 التخصص: ${subjectInput.value}\n`;
+    text += `------------------------\n`;
+
+    workDays.forEach(wd => {
+      const entry = data[wd.iso];
+      let target = '---';
+      if (entry) {
+        const tObj = taskTypes.find(t => t.id === entry.type);
+        if (tObj && tObj.category === 'school') {
+          const valid = (entry.schools || []).filter(Boolean);
+          if (valid.length > 0) target = valid.join(' + ');
+        } else if (tObj) {
+          target = tObj.detail || tObj.label;
+        }
+      }
+      text += `• ${wd.shortDate} (${wd.dayName}): ${target}\n`;
+    });
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `خط سير ${monthTitle}`, text });
+        return;
+      } catch (e) {}
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // ================= الإدارة والمزامنة والنسخ الاحتياطي =================
+  function openManageModal() {
+    renderManageLists();
+    document.getElementById('manageModal').classList.add('active');
+  }
+
+  function closeManageModal() {
+    document.getElementById('manageModal').classList.remove('active');
+    render();
+  }
+
+  function renderManageLists() {
+    const schools = getSchoolsList();
+    document.getElementById('schoolsManageList').innerHTML = schools.map((s, idx) => `
+      <div class="manage-item">
+        <span>${idx + 1}. ${s}</span>
+        <button onclick="deleteSchool(${idx})" style="border:none; background:#fee2e2; color:#b91c1c; border-radius:5px; padding:2px 8px; cursor:pointer; font-weight:700;">حذف</button>
+      </div>
+    `).join('');
+
+    const tasks = getTaskTypes();
+    document.getElementById('tasksManageList').innerHTML = tasks.map((t, idx) => `
+      <div class="manage-item">
+        <span>${t.label}</span>
+        ${idx > 4 ? `<button onclick="deleteTask(${idx})" style="border:none; background:#fee2e2; color:#b91c1c; border-radius:5px; padding:2px 8px; cursor:pointer; font-weight:700;">حذف</button>` : `<span style="font-size:0.75rem; color:var(--muted);">أساسي</span>`}
+      </div>
+    `).join('');
+  }
+
+  function addNewSchool() {
+    const inp = document.getElementById('newSchoolInput');
+    const name = inp.value.trim();
+    if (!name) return;
+    const list = getSchoolsList();
+    if (list.includes(name)) return alert('هذه المدرسة موجودة بالفعل');
+    list.push(name);
+    saveSchoolsList(list);
+    inp.value = '';
+    renderManageLists();
+  }
+
+  function deleteSchool(idx) {
+    if (!confirm('هل تريد حذف هذه المدرسة من القائمة؟')) return;
+    const list = getSchoolsList();
+    list.splice(idx, 1);
+    saveSchoolsList(list);
+    renderManageLists();
+  }
+
+  function addNewTaskType() {
+    const inp = document.getElementById('newTaskInput');
+    const name = inp.value.trim();
+    if (!name) return;
+    const list = getTaskTypes();
+    list.push({ id: 'custom_' + Date.now(), label: '📌 ' + name, category: 'custom', detail: name });
+    saveTaskTypes(list);
+    inp.value = '';
+    renderManageLists();
+  }
+
+  function deleteTask(idx) {
+    const list = getTaskTypes();
+    list.splice(idx, 1);
+    saveTaskTypes(list);
+    renderManageLists();
+  }
+
+  function getAllDump() {
+    const dump = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      dump[k] = localStorage.getItem(k);
+    }
+    return dump;
+  }
+
+  function copySyncCode() {
+    const jsonStr = JSON.stringify(getAllDump());
+    const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+    navigator.clipboard.writeText(encoded).then(() => {
+      alert('✅ تم نسخ كود المزامنة! يمكنك لصقه في أي متصفح أو موبايل آخر لاسترجاع كافة بياناتك.');
+    }).catch(() => {
+      prompt('انسخ هذا الكود يدوياً:', encoded);
+    });
+  }
+
+  function restoreFromSyncCode() {
+    const code = document.getElementById('syncCodeInput').value.trim();
+    if (!code) return alert('يرجى لصق كود المزامنة أولاً');
+    try {
+      const jsonStr = decodeURIComponent(escape(atob(code)));
+      const dump = JSON.parse(jsonStr);
+      Object.entries(dump).forEach(([k, v]) => localStorage.setItem(k, v));
+      document.getElementById('syncCodeInput').value = '';
+      alert('✅ تم استرجاع كافة الخطط والمدارس بنجاح!');
+      closeManageModal();
+    } catch (e) {
+      alert('❌ كود المزامنة غير صحيح');
+    }
+  }
+
+  function exportAllData() {
+    const blob = new Blob([JSON.stringify(getAllDump(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `نسخة_احتياطية_التوجيه_${monthPicker.value}.json`;
+    a.click();
+  }
+
+  function importAllData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const dump = JSON.parse(ev.target.result);
+        Object.entries(dump).forEach(([k, v]) => localStorage.setItem(k, v));
+        alert('✅ تم استرجاع البيانات بنجاح!');
+        closeManageModal();
+      } catch (err) {
+        alert('❌ ملف غير صالح');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  monthPicker.addEventListener('change', render);
+  render();
+</script>
+
+</body>
+</html>
