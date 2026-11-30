@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>منظومة خط سير</title>
+  <title>منظومة خط سير التوجيه الفني</title>
   <link id="pwaManifest" rel="manifest">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
   <style>
     :root {
       --primary: #0f172a;
@@ -663,7 +664,7 @@
       .btn-export-run { font-size: 0.86rem; }
     }
 
-    /* ================= تنسيق الطباعة الرسمي (صفحة A4 واحدة 100%) ================= */
+    /* ================= تنسيق الطباعة الرسمي للكمبيوتر (A4) ================= */
     #printSheet {
       display: none;
       background: #ffffff;
@@ -725,10 +726,7 @@
     }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 6mm 7mm;
-      }
+      @page { size: A4 portrait; margin: 6mm 7mm; }
       html, body {
         width: 100% !important;
         height: auto !important;
@@ -738,12 +736,7 @@
         overflow: visible !important;
       }
       #loginScreen, #appScreen, .modal, .undo-toast { display: none !important; }
-      #printSheet {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-      }
+      #printSheet { display: block !important; width: 100% !important; }
       tr { page-break-inside: avoid; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
@@ -776,7 +769,7 @@
           <div class="brand-icon">📅</div>
           <div>
             <h1>منظومة خط سير التوجيه الفني</h1>
-            <p>نسخة مستقلة لكل موجه • خريطة تدوير ملونة • تصدير PDF و Excel</p>
+            <p>نسخة مستقلة لكل موجه • خريطة تدوير ملونة • مشاركة PDF و Excel</p>
           </div>
         </div>
         <div class="header-actions">
@@ -807,7 +800,7 @@
 
   <div class="container">
     <div class="inapp-warning" id="inAppWarning">
-      ⚠️ تنبيه: أنت تفتح الرابط من متصفح داخلي (مثل واتساب). لضمان حفظ بيانات حسابك وتصدير PDF، افتحه في Chrome / Safari.
+      ⚠️ تنبيه: أنت تفتح الرابط من متصفح داخلي (مثل واتساب). لضمان حفظ بيانات حسابك ومشاركة PDF، افتحه في Chrome / Safari.
     </div>
 
     <div class="tracker-card">
@@ -842,16 +835,16 @@
   <div class="bottom-dock">
     <div class="export-group">
       <select id="exportFormatSelect" class="format-select" aria-label="صيغة الحفظ">
-        <option value="pdf">📄 حفظ PDF</option>
+        <option value="pdf">📄 ملف PDF</option>
         <option value="excel">📊 ملف Excel</option>
       </select>
-      <button class="btn-export-run" id="exportRunBtn" onclick="handleExport()">✅ حفظ / طباعة الملف</button>
+      <button class="btn-export-run" id="exportRunBtn" onclick="handleExport()">✅ حفظ ومشاركة الملف</button>
     </div>
     <button class="btn-wa" onclick="shareWhatsApp()">📤 نص واتساب</button>
   </div>
 </div>
 
-<!-- ==================== قالب الطباعة الرسمي (A4) ==================== -->
+<!-- ==================== قالب الطباعة الرسمي للويندوز (A4) ==================== -->
 <div id="printSheet">
   <div class="official-header">
     <div class="official-right" style="width: 30%;">
@@ -990,7 +983,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'tawgeeh-multi-v4';
+        const CACHE = 'tawgeeh-multi-v5';
         self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
         self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
       `;
@@ -1618,6 +1611,107 @@
     });
   }
 
+  // ================= معالجة ربط وتشكيل الحروف العربية داخل pdfMake =================
+  const ARABIC_SHAPES = {
+    0x0621: [0xFE80, 0xFE80, 0xFE80, 0xFE80],
+    0x0622: [0xFE81, 0xFE82, 0xFE81, 0xFE82],
+    0x0623: [0xFE83, 0xFE84, 0xFE83, 0xFE84],
+    0x0624: [0xFE85, 0xFE86, 0xFE85, 0xFE86],
+    0x0625: [0xFE87, 0xFE88, 0xFE87, 0xFE88],
+    0x0626: [0xFE89, 0xFE8A, 0xFE8B, 0xFE8C],
+    0x0627: [0xFE8D, 0xFE8E, 0xFE8D, 0xFE8E],
+    0x0628: [0xFE8F, 0xFE90, 0xFE91, 0xFE92],
+    0x0629: [0xFE93, 0xFE94, 0xFE93, 0xFE94],
+    0x062A: [0xFE95, 0xFE96, 0xFE97, 0xFE98],
+    0x062B: [0xFE99, 0xFE9A, 0xFE9B, 0xFE9C],
+    0x062C: [0xFE9D, 0xFE9E, 0xFE9F, 0xFEA0],
+    0x062D: [0xFEA1, 0xFEA2, 0xFEA3, 0xFEA4],
+    0x062E: [0xFEA5, 0xFEA6, 0xFEA7, 0xFEA8],
+    0x062F: [0xFEA9, 0xFEAA, 0xFEA9, 0xFEAA],
+    0x0630: [0xFEAB, 0xFEAC, 0xFEAB, 0xFEAC],
+    0x0631: [0xFEAD, 0xFEAE, 0xFEAD, 0xFEAE],
+    0x0632: [0xFEAF, 0xFEB0, 0xFEAF, 0xFEB0],
+    0x0633: [0xFEB1, 0xFEB2, 0xFEB3, 0xFEB4],
+    0x0634: [0xFEB5, 0xFEB6, 0xFEB7, 0xFEB8],
+    0x0635: [0xFEB9, 0xFEBA, 0xFEBB, 0xFEBC],
+    0x0636: [0xFEBD, 0xFEBE, 0xFEBF, 0xFEC0],
+    0x0637: [0xFEC1, 0xFEC2, 0xFEC3, 0xFEC4],
+    0x0638: [0xFEC5, 0xFEC6, 0xFEC7, 0xFEC8],
+    0x0639: [0xFEC9, 0xFECA, 0xFECB, 0xFECC],
+    0x063A: [0xFECD, 0xFECE, 0xFECF, 0xFED0],
+    0x0641: [0xFED1, 0xFED2, 0xFED3, 0xFED4],
+    0x0642: [0xFED5, 0xFED6, 0xFED7, 0xFED8],
+    0x0643: [0xFED9, 0xFEDA, 0xFEDB, 0xFEDC],
+    0x0644: [0xFEDD, 0xFEDE, 0xFEDF, 0xFEE0],
+    0x0645: [0xFEE1, 0xFEE2, 0xFEE3, 0xFEE4],
+    0x0646: [0xFEE5, 0xFEE6, 0xFEE7, 0xFEE8],
+    0x0647: [0xFEE9, 0xFEEA, 0xFEEB, 0xFEEC],
+    0x0648: [0xFEED, 0xFEEE, 0xFEED, 0xFEEE],
+    0x0649: [0xFEEF, 0xFEF0, 0xFEEF, 0xFEF0],
+    0x064A: [0xFEF1, 0xFEF2, 0xFEF3, 0xFEF4]
+  };
+  const NON_CONNECTING_PREV = new Set([0x0621, 0x0622, 0x0623, 0x0624, 0x0625, 0x0627, 0x0629, 0x062F, 0x0630, 0x0631, 0x0632, 0x0648, 0x0649]);
+
+  function shapeArabicText(str) {
+    if (!str) return '';
+    const text = String(str);
+    if (!/[\u0600-\u06FF]/.test(text)) return text;
+
+    // 1. ربط الحروف العربية (Contextual Shaping) مع دمج اللام ألف
+    let shaped = '';
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      const prev = i > 0 ? text.charCodeAt(i - 1) : 0;
+      const next = i < text.length - 1 ? text.charCodeAt(i + 1) : 0;
+
+      const canPrevConnect = Boolean(ARABIC_SHAPES[prev]) && !NON_CONNECTING_PREV.has(prev);
+      const canNextConnect = Boolean(ARABIC_SHAPES[next]) && !NON_CONNECTING_PREV.has(code);
+
+      if (code === 0x0644 && (next === 0x0622 || next === 0x0623 || next === 0x0625 || next === 0x0627)) {
+        const lamAlefMap = {
+          0x0622: canPrevConnect ? 0xFEF6 : 0xFEF5,
+          0x0623: canPrevConnect ? 0xFEF8 : 0xFEF7,
+          0x0625: canPrevConnect ? 0xFEFA : 0xFEF9,
+          0x0627: canPrevConnect ? 0xFEFC : 0xFEFB
+        };
+        shaped += String.fromCharCode(lamAlefMap[next]);
+        i++;
+        continue;
+      }
+
+      if (ARABIC_SHAPES[code]) {
+        let form = 0;
+        if (canPrevConnect && canNextConnect) form = 3;
+        else if (canPrevConnect) form = 1;
+        else if (canNextConnect) form = 2;
+        shaped += String.fromCharCode(ARABIC_SHAPES[code][form]);
+      } else {
+        shaped += text[i];
+      }
+    }
+
+    // 2. عكس السطر بصرياً مع إبقاء الأرقام والحروف الإنجليزية بترتيبها الصحيح
+    const tokens = shaped.match(/([A-Za-z0-9./:-]+|\s+|[^\sA-Za-z0-9./:-]+)/g) || [];
+    return tokens.reverse().map(tok => {
+      if (/^[A-Za-z0-9./:-]+$/.test(tok)) return tok;
+      return tok.split('').reverse().join('');
+    }).join('');
+  }
+
+  let arabicFontRegistered = false;
+  function ensureArabicFontLoaded() {
+    if (arabicFontRegistered || typeof pdfMake === 'undefined') return;
+    pdfMake.fonts = {
+      Cairo: {
+        normal: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf',
+        bold: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf',
+        italics: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf',
+        bolditalics: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf'
+      }
+    };
+    arabicFontRegistered = true;
+  }
+
   // ================= بناء صفوف التصدير والطباعة =================
   function getStructuredReportRows() {
     const ym = monthPicker.value;
@@ -1701,36 +1795,140 @@
     if (format === 'excel') {
       await generateAndShareExcel(ym, year, month);
     } else {
-      exportOfficialPDF(ym, year, month);
+      await exportOfficialPDF(ym, year, month);
     }
   }
 
-  function exportOfficialPDF(ym, year, month) {
+  async function exportOfficialPDF(ym, year, month) {
     const monthTitle = `${ARABIC_MONTHS[month - 1]} ${year}`;
     const { rows, activeDays } = getStructuredReportRows();
+    const fileName = `خط_سير_${CURRENT_USER}_${ym}.pdf`;
 
-    document.getElementById('pMonthTitle').textContent = monthTitle;
-    document.getElementById('pSupName').textContent = supervisorInput.value || '....................................';
-    document.getElementById('pSubName').textContent = subjectInput.value || '....................................';
-    document.getElementById('pTodayDate').textContent = new Date().toLocaleDateString('ar-EG');
-    document.getElementById('pActiveDays').textContent = `${activeDays} يوم`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    const pBody = document.getElementById('printTableBody');
-    pBody.innerHTML = rows.map(r => `
-      <tr>
-        <td class="center">${r.index}</td>
-        <td class="center"><strong>${r.dayName}</strong></td>
-        <td class="center">${r.shortDate}</td>
-        <td class="center">${r.taskLabel}</td>
-        <td><strong>${r.targetLabel}</strong></td>
-        <td>${r.noteLabel}</td>
-      </tr>
-    `).join('');
+    // على الويندوز: الطباعة/الحفظ الرسمي في صفحة A4 واحدة
+    if (!isMobile || typeof pdfMake === 'undefined') {
+      document.getElementById('pMonthTitle').textContent = monthTitle;
+      document.getElementById('pSupName').textContent = supervisorInput.value || '....................................';
+      document.getElementById('pSubName').textContent = subjectInput.value || '....................................';
+      document.getElementById('pTodayDate').textContent = new Date().toLocaleDateString('ar-EG');
+      document.getElementById('pActiveDays').textContent = `${activeDays} يوم`;
 
-    const origTitle = document.title;
-    document.title = `خط_سير_${CURRENT_USER}_${ym}`;
-    window.print();
-    setTimeout(() => { document.title = origTitle; }, 1000);
+      const pBody = document.getElementById('printTableBody');
+      pBody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="center">${r.index}</td>
+          <td class="center"><strong>${r.dayName}</strong></td>
+          <td class="center">${r.shortDate}</td>
+          <td class="center">${r.taskLabel}</td>
+          <td><strong>${r.targetLabel}</strong></td>
+          <td>${r.noteLabel}</td>
+        </tr>
+      `).join('');
+
+      const origTitle = document.title;
+      document.title = `خط_سير_${CURRENT_USER}_${ym}`;
+      window.print();
+      setTimeout(() => { document.title = origTitle; }, 1000);
+      return;
+    }
+
+    // على الأندرويد: توليد PDF حقيقي بالخط العربي ومشاركته مباشرة عبر واتساب
+    const btn = document.getElementById('exportRunBtn');
+    const origText = btn.textContent;
+    btn.textContent = '⏳ جاري تجهيز الـ PDF...';
+    btn.disabled = true;
+
+    try {
+      ensureArabicFontLoaded();
+      const todayStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+
+      const tableBody = [
+        [
+          { text: shapeArabicText('ملاحظات'), bold: true, fillColor: '#e5e7eb', alignment: 'center' },
+          { text: shapeArabicText('المدرسة / جهة خط السير'), bold: true, fillColor: '#e5e7eb', alignment: 'center' },
+          { text: shapeArabicText('نوع المهمة'), bold: true, fillColor: '#e5e7eb', alignment: 'center' },
+          { text: shapeArabicText('التاريخ'), bold: true, fillColor: '#e5e7eb', alignment: 'center' },
+          { text: shapeArabicText('اليوم'), bold: true, fillColor: '#e5e7eb', alignment: 'center' },
+          { text: shapeArabicText('م'), bold: true, fillColor: '#e5e7eb', alignment: 'center' }
+        ],
+        ...rows.map(r => [
+          { text: shapeArabicText(r.noteLabel), alignment: 'right' },
+          { text: shapeArabicText(r.targetLabel), bold: true, alignment: 'right' },
+          { text: shapeArabicText(r.taskLabel), alignment: 'center' },
+          { text: r.shortDate, alignment: 'center' },
+          { text: shapeArabicText(r.dayName), bold: true, alignment: 'center' },
+          { text: String(r.index), alignment: 'center' }
+        ])
+      ];
+
+      const docDefinition = {
+        pageSize: 'A4',
+        pageMargins: [18, 16, 18, 16],
+        content: [
+          {
+            columns: [
+              { text: shapeArabicText(`تاريخ التحرير: ${todayStr}\nأيام العمل الفعلية: ${activeDays} يوم`), width: '28%', alignment: 'left', fontSize: 9 },
+              { text: shapeArabicText(`خطة وخط سير التوجيه الفني\nعن شهر ${monthTitle}`), width: '44%', alignment: 'center', fontSize: 13, bold: true },
+              { text: shapeArabicText('مديرية التربية والتعليم\nإدارة كفر الشيخ التعليمية\nالتوجيه الفني المختص'), width: '28%', alignment: 'right', fontSize: 9.5, bold: true }
+            ],
+            margin: [0, 0, 0, 6]
+          },
+          {
+            table: {
+              widths: ['50%', '50%'],
+              body: [[
+                { text: shapeArabicText(`التخصص: ${subjectInput.value || '....................'}`), alignment: 'right', bold: true, fillColor: '#f3f4f6' },
+                { text: shapeArabicText(`اسم الموجه: ${supervisorInput.value || '....................'}`), alignment: 'right', bold: true, fillColor: '#f3f4f6' }
+              ]]
+            },
+            margin: [0, 0, 0, 8]
+          },
+          {
+            table: {
+              headerRows: 1,
+              widths: ['15%', '39%', '16%', '14%', '11%', '5%'],
+              body: tableBody
+            },
+            layout: {
+              paddingTop: () => 2.5,
+              paddingBottom: () => 2.5,
+              paddingLeft: () => 4,
+              paddingRight: () => 4
+            }
+          },
+          {
+            columns: [
+              { text: shapeArabicText('يعتمد / الموجه الأول: ........................'), alignment: 'left', bold: true, fontSize: 10.5 },
+              { text: shapeArabicText('توقيع الموجه: ........................'), alignment: 'right', bold: true, fontSize: 10.5 }
+            ],
+            margin: [10, 12, 10, 0]
+          }
+        ],
+        defaultStyle: { font: 'Cairo', fontSize: 9.5 }
+      };
+
+      pdfMake.createPdf(docDefinition).getBlob(async (blob) => {
+        btn.textContent = origText;
+        btn.disabled = false;
+        const file = new File([blob], fileName, { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: `خط سير ${monthTitle}` });
+            return;
+          } catch (shareErr) {}
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+      });
+    } catch (e) {
+      btn.textContent = origText;
+      btn.disabled = false;
+      window.print();
+    }
   }
 
   async function generateAndShareExcel(ym, year, month) {
