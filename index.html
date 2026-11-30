@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>منظومة خط سير التوجيه الفني</title>
+  <title>منظومة خط سير التوجيه الفني - بطاقات الأسابيع</title>
   <link id="pwaManifest" rel="manifest">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -32,7 +32,7 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
-      --radius: 14px;
+      --radius: 16px;
     }
 
     * {
@@ -140,11 +140,11 @@
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
       color: white;
-      padding: 18px 16px 28px;
+      padding: 18px 16px 30px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22);
     }
 
-    .header-inner { max-width: 1020px; margin: 0 auto; }
+    .header-inner { max-width: 960px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -224,7 +224,7 @@
 
     .input-box input {
       width: 100%;
-      height: 48px;
+      height: 46px;
       padding: 8px 12px;
       border: 2px solid transparent;
       border-radius: 11px;
@@ -257,7 +257,7 @@
       font-weight: 700;
     }
 
-    .container { max-width: 1020px; margin: -14px auto 0; padding: 0 14px; }
+    .container { max-width: 960px; margin: -16px auto 0; padding: 0 14px; }
 
     /* ================= متتبع التدوير والتدرج اللوني ================= */
     .tracker-card {
@@ -265,7 +265,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 13px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     }
 
@@ -275,13 +275,13 @@
       align-items: center;
       cursor: pointer;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--primary-mid);
     }
 
     .tracker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
@@ -317,47 +317,197 @@
     .heat-priority .school-sub-date { color: #047857; }
     .history-note { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
 
-    /* ================= الجدول التفاعلي ================= */
-    .table-wrapper {
+    /* ================= شريط التحكم السريع في الأسابيع ================= */
+    .weeks-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .weeks-toolbar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .weeks-toolbar-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= بطاقات الأسابيع (Weekly Cards / Accordion) ================= */
+    .weeks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .week-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s;
     }
 
-    table.interactive-table { width: 100%; border-collapse: collapse; }
+    .week-card.week-complete {
+      border-color: var(--emerald-border);
+    }
 
-    table.interactive-table thead th {
-      background: #f1f5f9;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 0.9rem;
+    .week-header {
       padding: 13px 16px;
-      text-align: right;
-      border-bottom: 2px solid var(--border);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
     }
 
-    table.interactive-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
-    table.interactive-table tbody tr.row-school { background: var(--emerald-soft); }
-    table.interactive-table tbody tr.row-admin { background: var(--amber-soft); }
-    table.interactive-table tbody tr.row-custom { background: var(--purple-soft); }
-    table.interactive-table tbody tr.row-holiday { background: #f1f5f9; opacity: 0.82; }
+    .week-card.collapsed .week-header {
+      border-bottom: none;
+    }
 
-    table.interactive-table td { padding: 11px 14px; vertical-align: middle; }
-    .col-date { width: 170px; white-space: nowrap; }
-    .col-type { width: 190px; }
+    .week-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .date-text { font-weight: 800; font-size: 0.95rem; color: var(--primary); display: block; }
-    .day-badge {
-      display: inline-block;
-      margin-top: 2px;
-      padding: 2px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
+    .week-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .week-num-badge {
+      background: var(--primary-mid);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .week-card.week-complete .week-num-badge {
+      background: var(--emerald);
+    }
+
+    .week-range-text {
+      font-size: 0.82rem;
       font-weight: 700;
+      color: var(--muted);
+    }
+
+    .week-status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .week-progress-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
       background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    .week-card.week-complete .week-progress-pill {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .week-chevron {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 800;
+      transition: transform 0.2s;
+    }
+
+    .week-card.collapsed .week-chevron {
+      transform: rotate(180deg);
+    }
+
+    .week-progress-bar {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .week-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+
+    .week-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .week-card.collapsed .week-body {
+      display: none;
+    }
+
+    /* ================= بطاقة اليوم داخل الأسبوع ================= */
+    .day-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 135px 175px 1fr;
+      gap: 10px;
+      align-items: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .day-card.row-school { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .day-card.row-admin { background: var(--amber-soft); border-color: var(--amber-border); }
+    .day-card.row-custom { background: var(--purple-soft); border-color: #ddd6fe; }
+    .day-card.row-holiday { background: #f1f5f9; border-color: #cbd5e1; opacity: 0.85; }
+
+    .day-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .day-name-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .day-date-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(37, 99, 235, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      width: fit-content;
     }
 
     select.ui-select, input.ui-input {
@@ -366,7 +516,7 @@
       padding: 6px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       background: white;
       color: var(--text);
@@ -380,7 +530,7 @@
       border: 1.5px solid var(--border);
       background: white;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-align: right;
       cursor: pointer;
@@ -401,7 +551,7 @@
       border: 1px dashed #93c5fd;
       border-radius: 8px;
       padding: 4px 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
       align-self: flex-start;
@@ -415,7 +565,7 @@
       padding: 0 12px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .status-banner.admin { background: #fef3c7; color: var(--amber); border: 1px solid var(--amber-border); }
@@ -656,10 +806,15 @@
 
     @media (max-width: 720px) {
       .controls-grid { grid-template-columns: 1fr; }
-      table.interactive-table thead { display: none; }
-      table.interactive-table tbody tr { display: flex; flex-direction: column; padding: 13px; gap: 9px; }
-      table.interactive-table td { padding: 0; width: 100% !important; }
-      .col-date { display: flex; justify-content: space-between; align-items: center; }
+      .day-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .day-meta-col {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
       .format-select { width: 125px; font-size: 0.8rem; }
       .btn-export-run { font-size: 0.86rem; }
     }
@@ -760,7 +915,7 @@
   </div>
 </div>
 
-<!-- ==================== واجهة التطبيق الرئيسية ==================== -->
+<!-- ==================== واجهة التطبيق الرئيسية (بطاقات الأسابيع) ==================== -->
 <div id="appScreen" style="display:none;">
   <header>
     <div class="header-inner">
@@ -769,7 +924,7 @@
           <div class="brand-icon">📅</div>
           <div>
             <h1>منظومة خط سير التوجيه الفني</h1>
-            <p>نسخة مستقلة لكل موجه • خريطة تدوير ملونة • مشاركة PDF و Excel</p>
+            <p>واجهة الأسابيع الذكية • خريطة تدوير ملونة • مشاركة PDF و Excel</p>
           </div>
         </div>
         <div class="header-actions">
@@ -803,6 +958,7 @@
       ⚠️ تنبيه: أنت تفتح الرابط من متصفح داخلي (مثل واتساب). لضمان حفظ بيانات حسابك ومشاركة PDF، افتحه في Chrome / Safari.
     </div>
 
+    <!-- ذاكرة التدوير الملونة -->
     <div class="tracker-card">
       <div class="tracker-top" onclick="toggleTracker()">
         <span>🧠 ذاكرة التدوير الملونة (أخضر = أولوية • أصفر = الشهر الماضي • أحمر = حديثة)</span>
@@ -811,18 +967,17 @@
       <div class="tracker-grid" id="trackerGrid" style="display:none;"></div>
     </div>
 
-    <div class="table-wrapper">
-      <table class="interactive-table">
-        <thead>
-          <tr>
-            <th>التاريخ واليوم</th>
-            <th>نوع المهمة</th>
-            <th>التفاصيل (المدرسة / خط السير)</th>
-          </tr>
-        </thead>
-        <tbody id="scheduleBody"></tbody>
-      </table>
+    <!-- شريط التحكم السريع في بطاقات الأسابيع -->
+    <div class="weeks-toolbar">
+      <span class="weeks-toolbar-title" id="monthWeeksSummary">🗓️ خطة الشهر مقسمة إلى أسابيع</span>
+      <div class="weeks-toolbar-actions">
+        <button type="button" class="btn-mini-outline" onclick="toggleAllWeeks(false)">📂 فتح الكل</button>
+        <button type="button" class="btn-mini-outline" onclick="toggleAllWeeks(true)">📁 طيّ الكل</button>
+      </div>
     </div>
+
+    <!-- حاوية بطاقات الأسابيع المقسمة -->
+    <div class="weeks-stack" id="weeksContainer"></div>
   </div>
 
   <!-- زر التراجع الجانبي -->
@@ -983,7 +1138,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE = 'tawgeeh-multi-v5';
+        const CACHE = 'tawgeeh-weekly-v1';
         self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
         self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
       `;
@@ -1073,6 +1228,7 @@
 
     supervisorInput.value = localStorage.getItem(uKey('sup')) || displayName;
     subjectInput.value = localStorage.getItem(uKey('sub')) || '';
+    collapsedWeeksState = {};
     render();
   }
 
@@ -1122,6 +1278,7 @@
 
   const ARABIC_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const WEEK_NAMES = ['الأسبوع الأول', 'الأسبوع الثاني', 'الأسبوع الثالث', 'الأسبوع الرابع', 'الأسبوع الخامس', 'الأسبوع السادس'];
 
   function getSchoolsList() {
     const saved = localStorage.getItem(uKey('schools_list'));
@@ -1156,12 +1313,29 @@
         const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         list.push({
           iso,
+          dayIdx,
           dayName: ARABIC_DAYS[dayIdx],
           shortDate: `${String(d).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`
         });
       }
     }
     return list;
+  }
+
+  // تجميع أيام العمل في أسابيع مستقلة (الأحد -> الخميس)
+  function groupWorkDaysByWeeks(workDays) {
+    const weeks = [];
+    let currentWeek = [];
+
+    workDays.forEach((wd, idx) => {
+      if (idx > 0 && wd.dayIdx < workDays[idx - 1].dayIdx) {
+        weeks.push(currentWeek);
+        currentWeek = [];
+      }
+      currentWeek.push(wd);
+    });
+    if (currentWeek.length > 0) weeks.push(currentWeek);
+    return weeks;
   }
 
   function loadMonthPlan(ym) {
@@ -1483,18 +1657,34 @@
     arrow.textContent = isHidden ? '▲ إخفاء' : '▼ عرض السجل';
   }
 
-  // ================= عرض الجدول =================
+  // ================= التحكم في طيّ وفتح الأسابيع =================
+  let collapsedWeeksState = {};
+
+  function toggleSingleWeek(weekIdx) {
+    collapsedWeeksState[weekIdx] = !collapsedWeeksState[weekIdx];
+    const card = document.getElementById(`weekCard_${weekIdx}`);
+    if (card) card.classList.toggle('collapsed', collapsedWeeksState[weekIdx]);
+  }
+
+  function toggleAllWeeks(collapse) {
+    const cards = document.querySelectorAll('.week-card');
+    cards.forEach((card, idx) => {
+      collapsedWeeksState[idx] = collapse;
+      card.classList.toggle('collapsed', collapse);
+    });
+  }
+
+  // ================= عرض بطاقات الأسابيع المقسّمة =================
   function render() {
     if (!CURRENT_USER) return;
     const ym = monthPicker.value;
+    const [year, month] = ym.split('-').map(Number);
     const workDays = getWorkDays(ym);
+    const weeks = groupWorkDaysByWeeks(workDays);
     const data = loadMonthPlan(ym);
     const schools = getSchoolsList();
     const taskTypes = getTaskTypes();
     const prevHistory = getPreviousVisitsHistory(ym);
-
-    const tbody = document.getElementById('scheduleBody');
-    tbody.innerHTML = '';
 
     const visitedThisMonth = {};
     workDays.forEach(wd => {
@@ -1506,7 +1696,9 @@
 
     const visitedCount = Object.keys(visitedThisMonth).length;
     document.getElementById('schoolsStat').textContent = `المدارس: ${visitedCount} / ${schools.length}`;
+    document.getElementById('monthWeeksSummary').textContent = `🗓️ ${ARABIC_MONTHS[month - 1]} ${year} (${weeks.length} أسابيع • ${workDays.length} يوم عمل)`;
 
+    // تحديث ذاكرة التدوير الملونة
     const trackerGrid = document.getElementById('trackerGrid');
     trackerGrid.innerHTML = '';
 
@@ -1539,74 +1731,123 @@
       document.getElementById('trackerArrow').textContent = '▲ إخفاء';
     }
 
-    workDays.forEach(wd => {
-      const entry = data[wd.iso] || { type: 'school', schools: [], note: '' };
-      const taskObj = taskTypes.find(t => t.id === entry.type) || taskTypes[0];
-      const chosenSchools = Array.isArray(entry.schools) ? entry.schools.filter(Boolean) : [];
-      const hasAnyData = (taskObj.category === 'school' && chosenSchools.length > 0) || taskObj.category !== 'school';
+    // بناء بطاقات الأسابيع
+    const weeksContainer = document.getElementById('weeksContainer');
+    weeksContainer.innerHTML = '';
 
-      let rowClass = '';
-      if (taskObj.category === 'school' && chosenSchools.length > 0) rowClass = 'row-school';
-      else if (taskObj.category === 'admin') rowClass = 'row-admin';
-      else if (taskObj.category === 'custom') rowClass = 'row-custom';
-      else if (taskObj.category === 'holiday') rowClass = 'row-holiday';
+    weeks.forEach((weekDays, wIdx) => {
+      let completedDays = 0;
+      weekDays.forEach(wd => {
+        const entry = data[wd.iso];
+        const isDone = entry && (
+          (entry.type === 'school' && Array.isArray(entry.schools) && entry.schools.filter(Boolean).length > 0) ||
+          entry.type !== 'school'
+        );
+        if (isDone) completedDays++;
+      });
 
-      const taskOptions = taskTypes.map(t =>
-        `<option value="${t.id}" ${entry.type === t.id ? 'selected' : ''}>${t.label}</option>`
-      ).join('');
+      const isWeekComplete = completedDays === weekDays.length;
+      const pct = Math.round((completedDays / weekDays.length) * 100);
+      const firstDay = weekDays[0];
+      const lastDay = weekDays[weekDays.length - 1];
+      const rangeStr = firstDay.iso === lastDay.iso
+        ? `${firstDay.dayName} ${firstDay.shortDate.slice(0, 5)}`
+        : `من ${firstDay.dayName} ${firstDay.shortDate.slice(0, 5)} إلى ${lastDay.dayName} ${lastDay.shortDate.slice(0, 5)}`;
 
-      let detailsHtml = '';
-      if (taskObj.category === 'school') {
-        const dateLabel = `${wd.dayName} ${wd.shortDate}`;
-        const firstSchool = chosenSchools[0] || '';
-        const secondSchool = chosenSchools[1] || '';
+      const isCollapsed = Boolean(collapsedWeeksState[wIdx]);
 
-        detailsHtml = `
-          <div class="details-stack">
-            <div class="details-row">
-              <button type="button" class="school-trigger-btn ${firstSchool ? 'has-school' : ''}" onclick="openSchoolPicker('${wd.iso}', 0, '${dateLabel}')">
-                <span>${firstSchool ? '✅ ' + firstSchool : '🔍 اضغط لاختيار المدرسة...'}</span>
-                <span style="font-size:0.75rem; opacity:0.7;">▼</span>
-              </button>
-              ${firstSchool ? `<button class="btn-icon-sm" title="تبديل مع يوم آخر" onclick="openSwapModal('${wd.iso}')">⇅</button>` : ''}
-              ${firstSchool ? `<button class="btn-clear" title="مسح اليوم" onclick="clearRow('${wd.iso}')">×</button>` : ''}
-            </div>
-            ${firstSchool && !secondSchool ? `<button type="button" class="btn-second-school" onclick="openSchoolPicker('${wd.iso}', 1, '${dateLabel}')">+ إضافة مدرسة ثانية في نفس اليوم</button>` : ''}
-            ${secondSchool ? `
+      const daysHtml = weekDays.map(wd => {
+        const entry = data[wd.iso] || { type: 'school', schools: [], note: '' };
+        const taskObj = taskTypes.find(t => t.id === entry.type) || taskTypes[0];
+        const chosenSchools = Array.isArray(entry.schools) ? entry.schools.filter(Boolean) : [];
+        const hasAnyData = (taskObj.category === 'school' && chosenSchools.length > 0) || taskObj.category !== 'school';
+
+        let rowClass = '';
+        if (taskObj.category === 'school' && chosenSchools.length > 0) rowClass = 'row-school';
+        else if (taskObj.category === 'admin') rowClass = 'row-admin';
+        else if (taskObj.category === 'custom') rowClass = 'row-custom';
+        else if (taskObj.category === 'holiday') rowClass = 'row-holiday';
+
+        const taskOptions = taskTypes.map(t =>
+          `<option value="${t.id}" ${entry.type === t.id ? 'selected' : ''}>${t.label}</option>`
+        ).join('');
+
+        let detailsHtml = '';
+        if (taskObj.category === 'school') {
+          const dateLabel = `${wd.dayName} ${wd.shortDate}`;
+          const firstSchool = chosenSchools[0] || '';
+          const secondSchool = chosenSchools[1] || '';
+
+          detailsHtml = `
+            <div class="details-stack">
               <div class="details-row">
-                <button type="button" class="school-trigger-btn has-school" onclick="openSchoolPicker('${wd.iso}', 1, '${dateLabel}')">
-                  <span>✅ ${secondSchool}</span>
+                <button type="button" class="school-trigger-btn ${firstSchool ? 'has-school' : ''}" onclick="openSchoolPicker('${wd.iso}', 0, '${dateLabel}')">
+                  <span>${firstSchool ? '✅ ' + firstSchool : '🔍 اضغط لاختيار المدرسة...'}</span>
                   <span style="font-size:0.75rem; opacity:0.7;">▼</span>
                 </button>
-                <button class="btn-clear" title="حذف المدرسة الثانية" onclick="removeSchoolSlot('${wd.iso}', 1)">×</button>
+                ${firstSchool ? `<button class="btn-icon-sm" title="تبديل مع يوم آخر" onclick="openSwapModal('${wd.iso}')">⇅</button>` : ''}
+                ${firstSchool ? `<button class="btn-clear" title="مسح اليوم" onclick="clearRow('${wd.iso}')">×</button>` : ''}
               </div>
-            ` : ''}
-          </div>
-        `;
-      } else {
-        detailsHtml = `
-          <div class="details-row">
-            <div class="status-banner ${taskObj.category}">${taskObj.detail || taskObj.label}</div>
-            <input type="text" class="ui-input" style="max-width:150px;" placeholder="ملاحظة..." value="${entry.note || ''}" onchange="updateRowNote('${wd.iso}', this.value)">
-            ${hasAnyData ? `<button class="btn-icon-sm" title="تبديل مع يوم آخر" onclick="openSwapModal('${wd.iso}')">⇅</button>` : ''}
-            <button class="btn-clear" title="إلغاء" onclick="clearRow('${wd.iso}')">×</button>
-          </div>
-        `;
-      }
+              ${firstSchool && !secondSchool ? `<button type="button" class="btn-second-school" onclick="openSchoolPicker('${wd.iso}', 1, '${dateLabel}')">+ إضافة مدرسة ثانية في نفس اليوم</button>` : ''}
+              ${secondSchool ? `
+                <div class="details-row">
+                  <button type="button" class="school-trigger-btn has-school" onclick="openSchoolPicker('${wd.iso}', 1, '${dateLabel}')">
+                    <span>✅ ${secondSchool}</span>
+                    <span style="font-size:0.75rem; opacity:0.7;">▼</span>
+                  </button>
+                  <button class="btn-clear" title="حذف المدرسة الثانية" onclick="removeSchoolSlot('${wd.iso}', 1)">×</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          detailsHtml = `
+            <div class="details-row">
+              <div class="status-banner ${taskObj.category}">${taskObj.detail || taskObj.label}</div>
+              <input type="text" class="ui-input" style="max-width:140px;" placeholder="ملاحظة..." value="${entry.note || ''}" onchange="updateRowNote('${wd.iso}', this.value)">
+              ${hasAnyData ? `<button class="btn-icon-sm" title="تبديل مع يوم آخر" onclick="openSwapModal('${wd.iso}')">⇅</button>` : ''}
+              <button class="btn-clear" title="إلغاء" onclick="clearRow('${wd.iso}')">×</button>
+            </div>
+          `;
+        }
 
-      tbody.innerHTML += `
-        <tr class="${rowClass}">
-          <td class="col-date">
-            <span class="date-text">${wd.iso}</span>
-            <span class="day-badge">${wd.dayName}</span>
-          </td>
-          <td class="col-type">
-            <select class="ui-select" onchange="updateRowType('${wd.iso}', this.value)">
-              ${taskOptions}
-            </select>
-          </td>
-          <td>${detailsHtml}</td>
-        </tr>
+        return `
+          <div class="day-card ${rowClass}">
+            <div class="day-meta-col">
+              <span class="day-name-title">${wd.dayName}</span>
+              <span class="day-date-sub">${wd.iso}</span>
+            </div>
+            <div>
+              <select class="ui-select" onchange="updateRowType('${wd.iso}', this.value)">
+                ${taskOptions}
+              </select>
+            </div>
+            <div>${detailsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      weeksContainer.innerHTML += `
+        <div class="week-card ${isWeekComplete ? 'week-complete' : ''} ${isCollapsed ? 'collapsed' : ''}" id="weekCard_${wIdx}">
+          <div class="week-header" onclick="toggleSingleWeek(${wIdx})">
+            <div class="week-header-top">
+              <div class="week-title-group">
+                <span class="week-num-badge">${WEEK_NAMES[wIdx] || 'الأسبوع ' + (wIdx + 1)}</span>
+                <span class="week-range-text">${rangeStr}</span>
+              </div>
+              <div class="week-status-group">
+                <span class="week-progress-pill">${isWeekComplete ? '✓ مكتمل' : 'مكتمل:'} ${completedDays} / ${weekDays.length}</span>
+                <span class="week-chevron">▲</span>
+              </div>
+            </div>
+            <div class="week-progress-bar">
+              <div class="week-progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+          <div class="week-body">
+            ${daysHtml}
+          </div>
+        </div>
       `;
     });
   }
@@ -1657,7 +1898,6 @@
     const text = String(str);
     if (!/[\u0600-\u06FF]/.test(text)) return text;
 
-    // 1. ربط الحروف العربية (Contextual Shaping) مع دمج اللام ألف
     let shaped = '';
     for (let i = 0; i < text.length; i++) {
       const code = text.charCodeAt(i);
@@ -1690,7 +1930,6 @@
       }
     }
 
-    // 2. عكس السطر بصرياً مع إبقاء الأرقام والحروف الإنجليزية بترتيبها الصحيح
     const tokens = shaped.match(/([A-Za-z0-9./:-]+|\s+|[^\sA-Za-z0-9./:-]+)/g) || [];
     return tokens.reverse().map(tok => {
       if (/^[A-Za-z0-9./:-]+$/.test(tok)) return tok;
@@ -1806,7 +2045,6 @@
 
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    // على الويندوز: الطباعة/الحفظ الرسمي في صفحة A4 واحدة
     if (!isMobile || typeof pdfMake === 'undefined') {
       document.getElementById('pMonthTitle').textContent = monthTitle;
       document.getElementById('pSupName').textContent = supervisorInput.value || '....................................';
@@ -1833,7 +2071,6 @@
       return;
     }
 
-    // على الأندرويد: توليد PDF حقيقي بالخط العربي ومشاركته مباشرة عبر واتساب
     const btn = document.getElementById('exportRunBtn');
     const origText = btn.textContent;
     btn.textContent = '⏳ جاري تجهيز الـ PDF...';
@@ -2148,7 +2385,10 @@
     reader.readAsText(file);
   }
 
-  monthPicker.addEventListener('change', render);
+  monthPicker.addEventListener('change', () => {
+    collapsedWeeksState = {};
+    render();
+  });
 
   // التشغيل الأولي
   (function initApp() {
